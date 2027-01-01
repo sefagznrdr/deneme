@@ -1,0 +1,3167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#10B981" />
+  <title>Rusça Pratik</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --bg: #F3F5F9;
+      --surface: #FFFFFF;
+      --surface-alt: #EDF1F6;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --emerald: #10B981;
+      --emerald-dark: #059669;
+      --emerald-soft: #D1FAE5;
+      --emerald-text: #047857;
+
+      --indigo: #6366F1;
+      --indigo-dark: #4F46E5;
+      --indigo-soft: #E0E7FF;
+      --indigo-text: #4338CA;
+
+      --sky: #0EA5E9;
+      --sky-dark: #0284C7;
+      --sky-soft: #E0F2FE;
+
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --amber-soft: #FEF3C7;
+      --amber-text: #B45309;
+
+      --rose: #F43F5E;
+      --rose-dark: #E11D48;
+      --rose-soft: #FFE4E6;
+      --rose-text: #BE123C;
+
+      --purple: #8B5CF6;
+      --purple-dark: #7C3AED;
+      --purple-soft: #EDE9FE;
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+
+      --header-h: 56px;
+      --nav-h: 64px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #162033;
+      --surface-alt: #1E293B;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border: #2A3852;
+      --border-strong: #3B4C6B;
+
+      --emerald-soft: #064E3B;
+      --emerald-text: #34D399;
+      --indigo-soft: #312E81;
+      --indigo-text: #A5B4FC;
+      --sky-soft: #0C4A6E;
+      --amber-soft: #451A03;
+      --amber-text: #FBBF24;
+      --rose-soft: #4C0519;
+      --rose-text: #FDA4AF;
+      --purple-soft: #3B0764;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ==========================================================================
+       RESET & APP SHELL
+       ========================================================================== */
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100%;
+      overflow-x: hidden;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 560px) {
+      body { background-color: var(--surface-alt); }
+      .app-shell {
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+      }
+    }
+
+    /* ==========================================================================
+       TOP HEADER
+       ========================================================================== */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      height: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+      padding: env(safe-area-inset-top, 0px) 14px 0 14px;
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--emerald-text);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--indigo));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      box-shadow: 0 3px 0 var(--emerald-dark);
+    }
+
+    .header-stats { display: flex; align-items: center; gap: 6px; }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .stat-pill.streak { color: var(--amber-dark); }
+    .stat-pill.xp { color: var(--indigo); }
+
+    /* ==========================================================================
+       MAIN CONTENT & TABS
+       ========================================================================== */
+    .main-content {
+      flex: 1;
+      padding: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 12px) 14px calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 28px) 14px;
+    }
+
+    .tab-view { display: none; animation: fadeIn 0.16s ease; }
+    .tab-view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       COMMON UI COMPONENTS
+       ========================================================================== */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0 0 8px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(2px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 8px 12px; font-size: 0.8rem; border-radius: 10px; }
+    .btn-xs { padding: 5px 9px; font-size: 0.73rem; border-radius: 8px; }
+
+    .btn-emerald { background: var(--emerald); color: #fff; box-shadow: 0 4px 0 var(--emerald-dark); }
+    .btn-emerald:active:not(:disabled) { box-shadow: 0 1px 0 var(--emerald-dark); }
+
+    .btn-indigo { background: var(--indigo); color: #fff; box-shadow: 0 4px 0 var(--indigo-dark); }
+    .btn-indigo:active:not(:disabled) { box-shadow: 0 1px 0 var(--indigo-dark); }
+
+    .btn-rose { background: var(--rose); color: #fff; box-shadow: 0 4px 0 var(--rose-dark); }
+    .btn-rose:active:not(:disabled) { box-shadow: 0 1px 0 var(--rose-dark); }
+
+    .btn-amber { background: var(--amber); color: #fff; box-shadow: 0 4px 0 var(--amber-dark); }
+    .btn-amber:active:not(:disabled) { box-shadow: 0 1px 0 var(--amber-dark); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      box-shadow: 0 3px 0 var(--border);
+    }
+    .btn-outline:active:not(:disabled) { box-shadow: 0 1px 0 var(--border); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-btn:active { transform: scale(0.93); }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    .text-input:focus, .select-input:focus, .textarea-input:focus { border-color: var(--indigo); }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+
+    .pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill.active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      color: var(--indigo-text);
+    }
+    .pill.active-emerald {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-text);
+    }
+    .pill.active-rose {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose-text);
+    }
+    .pill.active-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber-text);
+    }
+    .pill .pill-cnt {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+    [data-theme="dark"] .pill .pill-cnt { background: rgba(255, 255, 255, 0.12); }
+
+    .seg-pills {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .seg-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .seg-pill.active {
+      background: var(--surface);
+      color: var(--indigo);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       TAB 1: ÇALIŞ (CUSTOM STUDY BUILDER)
+       ========================================================================== */
+    .preset-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--indigo);
+      color: var(--indigo-text);
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .preset-del {
+      border: none;
+      background: transparent;
+      color: var(--rose);
+      font-weight: 900;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 0.85rem;
+    }
+
+    .mode-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-tile {
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      padding: 11px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: inherit;
+      transition: all 0.12s ease;
+    }
+    .mode-tile.active {
+      border-color: var(--emerald);
+      border-bottom-color: var(--emerald-dark);
+      background: var(--emerald-soft);
+    }
+    .mode-tile-title {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mode-tile-desc {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .sub-option-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fine-tune-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .fine-tune-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .launch-bar {
+      position: sticky;
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 8px);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      z-index: 30;
+    }
+
+    .launch-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       TAB 2: KÜTÜPHANE (PAPER-AND-PENCIL CHECKLIST)
+       ========================================================================== */
+    .blind-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .blind-btn {
+      padding: 8px 4px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .blind-btn.active {
+      background: var(--surface);
+      color: var(--indigo);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ratio-bar-wrap {
+      margin-bottom: 10px;
+    }
+    .ratio-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      display: flex;
+    }
+    .ratio-seg.rem { background: var(--emerald); }
+    .ratio-seg.for { background: var(--rose); }
+    .ratio-seg.uns { background: var(--border-strong); }
+
+    .ratio-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-top: 5px;
+      color: var(--text-muted);
+    }
+
+    .lib-item {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lib-item.status-remembered { border-left: 5px solid var(--emerald); }
+    .lib-item.status-forgot { border-left: 5px solid var(--rose); }
+
+    .lib-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lib-texts { flex: 1; min-width: 0; }
+    .lib-ru-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .lib-tr-line {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    .blurred-text {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+      background: var(--surface-alt);
+      border-radius: 6px;
+      padding: 1px 6px;
+      transition: filter 0.15s ease;
+    }
+    .blurred-text.revealed { filter: none; }
+
+    .status-tap-group {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .status-tap-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+    .status-tap-btn:active { transform: scale(0.92); }
+    .status-tap-btn.rem.active {
+      background: var(--emerald);
+      border-color: var(--emerald-dark);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--emerald-dark);
+    }
+    .status-tap-btn.for.active {
+      background: var(--rose);
+      border-color: var(--rose-dark);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--rose-dark);
+    }
+
+    .lib-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mini-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: none;
+      font-family: inherit;
+    }
+    .mini-badge.clickable { cursor: pointer; }
+    .mini-badge.word { background: var(--sky-soft); color: var(--sky-dark); }
+    .mini-badge.phrase { background: var(--purple-soft); color: var(--purple-dark); }
+    .mini-badge.sentence { background: var(--emerald-soft); color: var(--emerald-text); }
+    [data-theme="dark"] .mini-badge.word { color: #38BDF8; }
+    [data-theme="dark"] .mini-badge.phrase { color: #C4B5FD; }
+
+    /* ==========================================================================
+       ACTIVE SESSION OVERLAY
+       ========================================================================== */
+    .session-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .session-overlay.active { display: flex; }
+
+    .session-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px 14px;
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), #34D399);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .live-score-pills {
+      display: flex;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .session-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 14px 145px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .q-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--indigo);
+    }
+
+    .inline-status-pills {
+      display: flex;
+      gap: 5px;
+    }
+    .inline-st-btn {
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .inline-st-btn.rem.active { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald-text); }
+    .inline-st-btn.for.active { background: var(--rose-soft); border-color: var(--rose); color: var(--rose-text); }
+
+    .q-prompt-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .q-prompt-top { display: flex; align-items: center; gap: 10px; }
+    .q-prompt-text { font-size: 1.18rem; font-weight: 800; line-height: 1.38; flex: 1; }
+    .q-sub-tr {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tts-group { display: flex; gap: 5px; flex-shrink: 0; }
+    .speaker-btn {
+      height: 38px;
+      min-width: 38px;
+      padding: 0 9px;
+      border-radius: 11px;
+      border: 2px solid var(--sky);
+      border-bottom: 4px solid var(--sky-dark);
+      background: var(--sky);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .speaker-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .speaker-btn.slow { background: var(--surface); color: var(--sky-dark); }
+    [data-theme="dark"] .speaker-btn.slow { color: #38BDF8; }
+    .speaker-btn.sm { height: 32px; min-width: 32px; padding: 0 7px; border-radius: 9px; border-bottom-width: 3px; }
+
+    /* MC Options */
+    .mc-grid { display: flex; flex-direction: column; gap: 9px; }
+    .mc-option {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mc-option.selected { border-color: var(--indigo); border-bottom-color: var(--indigo-dark); background: var(--indigo-soft); color: var(--indigo-text); }
+    .mc-option.correct { border-color: var(--emerald); border-bottom-color: var(--emerald-dark); background: var(--emerald-soft); color: var(--emerald-text); }
+    .mc-option.wrong { border-color: var(--rose); border-bottom-color: var(--rose-dark); background: var(--rose-soft); color: var(--rose-text); }
+    .mc-key {
+      width: 25px; height: 25px; border-radius: 7px; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.74rem; font-weight: 800; color: var(--text-muted); flex-shrink: 0;
+    }
+
+    /* Blank Slot */
+    .blank-sentence { font-size: 1.2rem; font-weight: 800; line-height: 1.55; }
+    .blank-slot {
+      display: inline-block; min-width: 78px; padding: 2px 10px; margin: 0 3px;
+      border-radius: 10px; border: 2px dashed var(--indigo);
+      background: var(--indigo-soft); color: var(--indigo-text); text-align: center;
+    }
+    .blank-slot.filled { border-style: solid; background: var(--indigo); color: #fff; }
+    .blank-choices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .blank-choice-btn {
+      padding: 13px 10px; border-radius: 13px; border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border-strong); background: var(--surface);
+      color: var(--text); font-family: inherit; font-size: 0.98rem; font-weight: 800; cursor: pointer;
+    }
+    .blank-choice-btn.selected { border-color: var(--indigo); border-bottom-color: var(--indigo-dark); background: var(--indigo-soft); color: var(--indigo-text); }
+    .blank-choice-btn.correct { border-color: var(--emerald); border-bottom-color: var(--emerald-dark); background: var(--emerald-soft); color: var(--emerald-text); }
+    .blank-choice-btn.wrong { border-color: var(--rose); border-bottom-color: var(--rose-dark); background: var(--rose-soft); color: var(--rose-text); }
+
+    /* Sentence Builder */
+    .answer-zone {
+      min-height: 82px; padding: 11px; border-radius: var(--radius-md);
+      border: 2px dashed var(--border-strong); background: var(--surface);
+      display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; margin-bottom: 18px;
+    }
+    .answer-zone.has-items { border-style: solid; border-color: var(--border); }
+    .answer-placeholder { color: var(--text-muted); font-size: 0.86rem; font-weight: 600; margin: auto; }
+    .word-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .word-tile {
+      padding: 10px 13px; border-radius: 12px; border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border-strong); background: var(--surface);
+      color: var(--text); font-family: inherit; font-size: 0.96rem; font-weight: 700; cursor: pointer;
+    }
+    .word-tile.used { background: var(--border); border-color: var(--border); color: transparent; pointer-events: none; }
+    .word-tile.in-answer { border-color: var(--indigo); border-bottom-color: var(--indigo-dark); background: var(--indigo-soft); color: var(--indigo-text); }
+
+    /* Flashcard Mode */
+    .flashcard {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom: 5px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 28px 18px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+    .flashcard-front { font-size: 1.45rem; font-weight: 900; line-height: 1.35; }
+    .flashcard-back {
+      font-size: 1.15rem; font-weight: 800; color: var(--emerald-text);
+      padding-top: 14px; border-top: 2px dashed var(--border); width: 100%;
+    }
+
+    /* Footer & Feedback */
+    .session-footer {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      padding: 12px 14px calc(env(safe-area-inset-bottom, 0px) + 12px) 14px;
+      background: var(--surface);
+      border-top: 2px solid var(--border);
+      z-index: 110;
+    }
+
+    .feedback-banner {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      width: 100%;
+      max-width: 520px;
+      padding: 15px 14px calc(env(safe-area-inset-bottom, 0px) + 15px) 14px;
+      z-index: 120;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      border-top: 2px solid transparent;
+    }
+    .feedback-banner.show { transform: translateX(-50%) translateY(0); }
+    .feedback-banner.correct { background: var(--emerald-soft); border-top-color: var(--emerald); color: var(--emerald-text); }
+    .feedback-banner.wrong { background: var(--rose-soft); border-top-color: var(--rose); color: var(--rose-text); }
+
+    .feedback-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .feedback-title { font-size: 1.05rem; font-weight: 900; margin-bottom: 3px; }
+    .feedback-answer { font-size: 0.9rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .feedback-sub { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-top: 3px; }
+
+    /* Summary */
+    .summary-box { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+    .summary-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+    .summary-stat-card { background: var(--surface); border: 2px solid var(--border); border-radius: 14px; padding: 11px 6px; }
+    .summary-stat-val { font-size: 1.3rem; font-weight: 900; }
+    .summary-stat-lbl { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+    .missed-list { width: 100%; text-align: left; background: var(--surface); border: 2px solid var(--border); border-radius: 14px; padding: 12px; }
+    .missed-item { padding: 8px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .missed-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* ==========================================================================
+       SETTINGS & SWITCHES
+       ========================================================================== */
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; font-weight: 700;
+    }
+    .toggle-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .switch { position: relative; display: inline-block; width: 42px; height: 23px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background-color: var(--border-strong); transition: 0.2s; border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 17px; width: 17px;
+      left: 3px; bottom: 3px; background-color: #fff; transition: 0.2s; border-radius: 50%;
+    }
+    input:checked + .slider { background-color: var(--emerald); }
+    input:checked + .slider:before { transform: translateX(19px); }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: var(--surface);
+      border-top: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 50;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      font-family: inherit; font-size: 0.72rem; font-weight: 800;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--indigo); }
+    .nav-icon-wrap { width: 40px; height: 26px; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+    .nav-btn.active .nav-icon-wrap { background: var(--indigo-soft); }
+
+    /* ==========================================================================
+       MODALS & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+      z-index: 200; display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 440px; max-height: 90dvh; overflow-y: auto;
+      background: var(--surface); border-radius: var(--radius-lg); border: 2px solid var(--border);
+      padding: 18px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+    .modal-title { font-size: 1.06rem; font-weight: 900; margin: 0 0 12px 0; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .form-group { margin-bottom: 11px; }
+    .form-label { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); margin-bottom: 5px; }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 10px);
+      left: 50%; transform: translateX(-50%) translateY(-16px);
+      background: #1E293B; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; z-index: 300; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease; max-width: 92%; text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.success { background: var(--emerald-dark); }
+    .toast.error { background: var(--rose-dark); }
+    .empty-state { text-align: center; padding: 28px 14px; color: var(--text-muted); font-weight: 700; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== TOP HEADER ==================== -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon">RU</div>
+        <span>Rusça Pratik</span>
+      </div>
+      <div class="header-stats">
+        <div class="stat-pill streak" title="Günlük Seri">🔥 <span id="hdrStreak">0</span></div>
+        <div class="stat-pill xp" title="Bugünkü XP">⚡ <span id="hdrXp">0</span> XP</div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content">
+      <!-- ==================== TAB 1: ÇALIŞ (CUSTOM STUDY BUILDER) ==================== -->
+      <section id="tab-practice" class="tab-view active">
+        <!-- Saved Presets -->
+        <div id="presetsCard" class="card" style="display:none; padding: 11px 12px;">
+          <div class="section-label" style="margin-bottom:6px;">⚡ Kayıtlı Çalışma Setlerim</div>
+          <div class="pill-row" id="presetsRow"></div>
+        </div>
+
+        <!-- 1. Topics Multi-Select -->
+        <div class="card">
+          <div class="section-label">
+            <span>1. Başlıklar (Çoklu Seçim)</span>
+            <div class="seg-pills" id="topicLogicPills" style="display:none;">
+              <button class="seg-pill active" data-logic="OR">Birleştir (VEYA)</button>
+              <button class="seg-pill" data-logic="AND">Ortaklar (VE)</button>
+            </div>
+          </div>
+          <div class="chip-wrap" id="studyTopicChips"></div>
+        </div>
+
+        <!-- 2. Recall Status Multi-Select -->
+        <div class="card">
+          <div class="section-label">
+            <span>2. Hafıza Durumu</span>
+            <button class="btn btn-outline btn-xs" id="btnResetStatusFilter">Tümü</button>
+          </div>
+          <div class="chip-wrap" id="studyStatusChips">
+            <button class="pill active-rose" data-sstatus="forgot">✗ Hatırlamadıklarım</button>
+            <button class="pill active-emerald" data-sstatus="remembered">✓ Hatırladıklarım</button>
+            <button class="pill active" data-sstatus="unseen">• Yeni</button>
+          </div>
+        </div>
+
+        <!-- 3. Content Type Strict Multi-Select -->
+        <div class="card">
+          <div class="section-label">
+            <span>3. İçerik Türü (Kesin Filtre)</span>
+            <button class="btn btn-outline btn-xs" id="btnResetTypeFilter">Hepsi</button>
+          </div>
+          <div class="chip-wrap" id="studyTypeChips">
+            <button class="pill active-emerald" data-stype="word">Kelime</button>
+            <button class="pill active-emerald" data-stype="phrase">Kalıp / Hal</button>
+            <button class="pill active-emerald" data-stype="sentence">Cümle</button>
+          </div>
+        </div>
+
+        <!-- 4. Study Mode -->
+        <div class="card">
+          <div class="section-label">4. Çalışma Modu</div>
+          <div class="mode-grid-2" id="studyModeGrid">
+            <button class="mode-tile active" data-smode="mixed">
+              <div class="mode-tile-title">⚡ Karma Sınav</div>
+              <div class="mode-tile-desc">Test, boşluk doldurma ve cümle kurma karışık.</div>
+            </button>
+            <button class="mode-tile" data-smode="mc">
+              <div class="mode-tile-title">🎯 Kelime Testi</div>
+              <div class="mode-tile-desc">Sadece seçili türden çoktan seçmeli şıklar.</div>
+            </button>
+            <button class="mode-tile" data-smode="tr2ru">
+              <div class="mode-tile-title">🧩 TR → RU Kur</div>
+              <div class="mode-tile-desc">Rusça kutucuklarla cümle / kalıp kurma.</div>
+            </button>
+            <button class="mode-tile" data-smode="ru2tr">
+              <div class="mode-tile-title">🔊 RU → TR Kur</div>
+              <div class="mode-tile-desc">Rusçayı gör/dinle, Türkçe kutucukları diz.</div>
+            </button>
+            <button class="mode-tile" data-smode="blank">
+              <div class="mode-tile-title">✍️ Boşluk Doldur</div>
+              <div class="mode-tile-desc">4. ve 6. hal ekleri, fiiller için eksik kelime.</div>
+            </button>
+            <button class="mode-tile" data-smode="flashcard">
+              <div class="mode-tile-title">🃏 Hızlı Flaş Kart</div>
+              <div class="mode-tile-desc">Çevir ve tek tıkla ✓ / ✗ olarak işaretle.</div>
+            </button>
+          </div>
+
+          <!-- Dynamic Sub-options for MC or Blank -->
+          <div class="sub-option-bar" id="mcSubOptions" style="display:none;">
+            <span style="font-size:0.78rem; font-weight:800; color:var(--text-muted);">Test Yönü:</span>
+            <div class="seg-pills" id="mcDirPills">
+              <button class="seg-pill active" data-mcdir="mixed">Karışık</button>
+              <button class="seg-pill" data-mcdir="ru2tr">RU → TR</button>
+              <button class="seg-pill" data-mcdir="tr2ru">TR → RU</button>
+            </div>
+          </div>
+
+          <div class="sub-option-bar" id="blankSubOptions" style="display:none;">
+            <span style="font-size:0.78rem; font-weight:800; color:var(--text-muted);">Boşluk Stili:</span>
+            <div class="seg-pills" id="blankStylePills">
+              <button class="seg-pill active" data-bstyle="choice">Kutucuktan Seç</button>
+              <button class="seg-pill" data-bstyle="type">Klavyeyle Yaz</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Fine Tuning -->
+        <div class="card">
+          <div class="section-label">5. İnce Ayarlar</div>
+          <div class="fine-tune-row">
+            <span>Soru Sayısı</span>
+            <div class="seg-pills" id="qCountPills">
+              <button class="seg-pill active" data-qcnt="10">10</button>
+              <button class="seg-pill" data-qcnt="20">20</button>
+              <button class="seg-pill" data-qcnt="30">30</button>
+              <button class="seg-pill" data-qcnt="ALL">Tümü</button>
+            </div>
+          </div>
+          <div class="fine-tune-row">
+            <span>Hatırlamadıklarıma 3x öncelik ver</span>
+            <label class="switch"><input type="checkbox" id="optPrioritizeForgot" checked /><span class="slider"></span></label>
+          </div>
+          <div class="fine-tune-row">
+            <span>Esnek kelime sırasını doğru kabul et</span>
+            <label class="switch"><input type="checkbox" id="optFlexOrder" checked /><span class="slider"></span></label>
+          </div>
+          <div class="fine-tune-row">
+            <span>Otomatik sesli oku (RU)</span>
+            <label class="switch"><input type="checkbox" id="optAutoSpeak" /><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <!-- Sticky Launch Bar -->
+        <div class="launch-bar">
+          <div class="launch-meta">
+            <span id="liveMatchText" style="color:var(--emerald-text);">0 öğe eşleşti</span>
+            <button class="btn btn-outline btn-xs" id="btnSavePreset">💾 Seti Kaydet</button>
+          </div>
+          <div id="zeroMatchHint" style="display:none; font-size:0.78rem; color:var(--rose-text); font-weight:700; margin-bottom:8px;"></div>
+          <button class="btn btn-emerald btn-block" id="btnLaunchStudy">Çalışmaya Başla</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: KÜTÜPHANE (PAPER & PENCIL CHECKLIST) ==================== -->
+      <section id="tab-library" class="tab-view">
+        <div class="form-group">
+          <input type="search" id="libSearchInput" class="text-input" placeholder="Rusça, Türkçe veya başlık ara..." />
+        </div>
+
+        <!-- Topic Filter Pills with live mini stats -->
+        <div class="pill-row" id="libTopicPills" style="margin-bottom: 8px;"></div>
+
+        <!-- Status Filter Pills -->
+        <div class="pill-row" id="libStatusPills" style="margin-bottom: 10px;">
+          <button class="pill active" data-lstatus="all">Tümü</button>
+          <button class="pill" data-lstatus="forgot">✗ Hatırlamadıklarım</button>
+          <button class="pill" data-lstatus="remembered">✓ Hatırladıklarım</button>
+          <button class="pill" data-lstatus="unseen">• Yeni</button>
+        </div>
+
+        <!-- Kağıt-Kalem Kör Kontrol Modu -->
+        <div class="section-label" style="margin-bottom:5px;">
+          <span>📝 Kağıt-Kalem Kör Kontrol Modu</span>
+          <button class="btn btn-outline btn-xs" id="btnLibBulkActions">Toplu İşlem ▾</button>
+        </div>
+        <div class="blind-bar" id="blindModeBar">
+          <button class="blind-btn active" data-blind="none">Hepsini Göster</button>
+          <button class="blind-btn" data-blind="hideRu">Rusçayı Gizle</button>
+          <button class="blind-btn" data-blind="hideTr">Türkçeyi Gizle</button>
+        </div>
+
+        <!-- Bulk Actions Drawer -->
+        <div id="libBulkDrawer" class="card" style="display:none; padding:10px; margin-bottom:10px;">
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <button class="btn btn-rose btn-sm btn-block" id="btnBulkMarkForgot">Görünenleri 'Hatırlamıyorum' (✗) Yap</button>
+            <button class="btn btn-amber btn-sm btn-block" id="btnBulkMarkUnseenForgot">İşaretsizleri 'Hatırlamıyorum' (✗) Yap</button>
+            <button class="btn btn-outline btn-sm btn-block" id="btnBulkResetStatus">Görünenlerin İşaretini Sıfırla (Yeni)</button>
+          </div>
+        </div>
+
+        <!-- Progress Ratio Bar -->
+        <div class="ratio-bar-wrap">
+          <div class="ratio-bar">
+            <div class="ratio-seg rem" id="ratioRem" style="width:0%"></div>
+            <div class="ratio-seg for" id="ratioFor" style="width:0%"></div>
+            <div class="ratio-seg uns" id="ratioUns" style="width:100%"></div>
+          </div>
+          <div class="ratio-legend">
+            <span style="color:var(--emerald-text);" id="legRem">✓ 0</span>
+            <span style="color:var(--rose-text);" id="legFor">✗ 0</span>
+            <span id="legUns">• 0 Yeni</span>
+          </div>
+        </div>
+
+        <div id="libraryListContainer"></div>
+      </section>
+
+      <!-- ==================== TAB 3: EKLE (MULTI-TOPIC IMPORT) ==================== -->
+      <section id="tab-add" class="tab-view">
+        <div class="card">
+          <div class="section-label">
+            <span>1. Hedef Başlıkları Seç (1 veya Daha Fazla)</span>
+            <button class="btn btn-indigo btn-xs" id="btnToggleNewTopic">+ Yeni Başlık</button>
+          </div>
+          <div id="newTopicRow" style="display:none; margin-bottom:10px;">
+            <div style="display:flex; gap:7px;">
+              <input type="text" id="newTopicInput" class="text-input" placeholder="Örn: Karışık, 4. Hal Ödev..." />
+              <button class="btn btn-emerald btn-sm" id="btnCreateTopic">Ekle</button>
+            </div>
+          </div>
+          <div class="chip-wrap" id="addTopicChips"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-label">2. Tür &amp; Başlangıç Durumu</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div>
+              <label class="form-label" for="importTypeOverride">İçerik Türü</label>
+              <select id="importTypeOverride" class="select-input">
+                <option value="auto">Otomatik Algıla</option>
+                <option value="word">Hepsini Kelime Yap</option>
+                <option value="phrase">Hepsini Kalıp Yap</option>
+                <option value="sentence">Hepsini Cümle Yap</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="importStatusOverride">Başlangıç Durumu</label>
+              <select id="importStatusOverride" class="select-input">
+                <option value="unseen">• Yeni</option>
+                <option value="forgot">✗ Hatırlamıyorum</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label" for="bulkTextarea">
+              <span>3. Yapıştır (Rusça | Türkçe veya JSON)</span>
+              <button class="btn btn-outline btn-xs" id="btnPasteClipboard">Panodan Yapıştır</button>
+            </label>
+            <textarea id="bulkTextarea" class="textarea-input" rows="7" placeholder="яблоко | elma&#10;новую книгу | yeni kitabı&#10;Летом мы едим в деревне | Yazın köyde yemek yeriz"></textarea>
+          </div>
+          <div id="bulkPreviewBox" style="padding:10px; border-radius:10px; background:var(--indigo-soft); color:var(--indigo-text); font-size:0.78rem; font-weight:700; margin-bottom:12px;">
+            Satır yapıştırdığında canlı analiz burada görünür. Madde işaretleri ve [1] kaynak numaraları otomatik temizlenir.
+          </div>
+          <button class="btn btn-emerald btn-block" id="btnBulkImport">Seçili Başlıklara Ekle / Bağla</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: AYARLAR / YEDEK ==================== -->
+      <section id="tab-settings" class="tab-view">
+        <div class="card">
+          <div class="section-label">Görünüm &amp; Çalışma Ayarları</div>
+          <div class="toggle-row">
+            <span>Karanlık Mod</span>
+            <label class="switch"><input type="checkbox" id="setDarkMode" /><span class="slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <span>Ses Efektleri (Doğru / Yanlış)</span>
+            <label class="switch"><input type="checkbox" id="setSound" /><span class="slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <span>Cümle Kurmada Çeldirici Kelime</span>
+            <label class="switch"><input type="checkbox" id="setDistractors" /><span class="slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <span>Yanlış yapınca otomatik 'Hatırlamıyorum' yap</span>
+            <label class="switch"><input type="checkbox" id="setAutoForgot" /><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-label">Yedekleme (JSON)</div>
+          <p style="margin:0 0 10px 0; font-size:0.82rem; color:var(--text-muted); line-height:1.4;">
+            Tüm kelimelerini, başlıklarını, ✓/✗ durumlarını ve kayıtlı setlerini yedekleyebilir veya başka cihaza aktarabilirsin.
+          </p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button class="btn btn-indigo btn-sm" id="btnExportJson">Yedeği İndir</button>
+            <button class="btn btn-outline btn-sm" id="btnImportJsonTrigger">Yedekten Yükle</button>
+            <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-label">Veri Yönetimi</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-outline btn-sm btn-block" id="btnLoadStarter">Örnek Başlangıç Verilerini Yükle</button>
+            <button class="btn btn-outline btn-sm btn-block" id="btnResetStats">İstatistikleri &amp; XP'yi Sıfırla</button>
+            <button class="btn btn-rose btn-sm btn-block" id="btnClearAll">Tüm Verileri Temizle</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="practice">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </span>
+        <span>Çalış</span>
+      </button>
+      <button class="nav-btn" data-tab="library">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </span>
+        <span>Kütüphane</span>
+      </button>
+      <button class="nav-btn" data-tab="add">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </span>
+        <span>Ekle</span>
+      </button>
+      <button class="nav-btn" data-tab="settings">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span>Ayarlar</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== ACTIVE SESSION OVERLAY ==================== -->
+  <div id="sessionOverlay" class="session-overlay" aria-hidden="true">
+    <div class="session-header">
+      <button class="icon-btn" id="btnExitSession" aria-label="Çıkış">✕</button>
+      <div class="progress-track"><div class="progress-fill" id="sessionProgressFill"></div></div>
+      <div class="live-score-pills">
+        <span style="color:var(--emerald-text);" id="liveCorrect">✓0</span>
+        <span style="color:var(--rose-text);" id="liveWrong">✗0</span>
+      </div>
+    </div>
+
+    <div class="session-body" id="sessionBody"></div>
+
+    <div class="session-footer" id="sessionFooter">
+      <button class="btn btn-emerald btn-block" id="btnCheckAnswer" disabled>Kontrol Et</button>
+    </div>
+
+    <div class="feedback-banner" id="feedbackBanner">
+      <div class="feedback-top">
+        <div style="flex:1; min-width:0;">
+          <div class="feedback-title" id="feedbackTitle">Harika!</div>
+          <div class="feedback-answer" id="feedbackAnswer"></div>
+          <div class="feedback-sub" id="feedbackSub"></div>
+        </div>
+        <div class="tts-group">
+          <button class="speaker-btn sm" id="btnFbSpeak">🔊</button>
+          <button class="speaker-btn sm slow" id="btnFbSpeakSlow">🐢 0.7x</button>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:7px;">
+        <button class="btn btn-outline btn-sm btn-block" id="btnOverrideCorrect" style="display:none;">Benim cevabım da doğruydu (Doğru Say)</button>
+        <button class="btn btn-block" id="btnContinue">Devam Et</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EDIT ITEM MODAL ==================== -->
+  <div id="editModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 class="modal-title">Öğeyi Düzenle</h3>
+      <input type="hidden" id="editItemId" />
+      <div class="form-group">
+        <label class="form-label" for="editRu">Rusça</label>
+        <input type="text" id="editRu" class="text-input" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="editTr">Türkçe (Alternatifler için // kullanabilirsin)</label>
+        <input type="text" id="editTr" class="text-input" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="editType">İçerik Türü</label>
+        <select id="editType" class="select-input">
+          <option value="word">Kelime</option>
+          <option value="phrase">Kalıp / Hal</option>
+          <option value="sentence">Cümle</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bağlı Olduğu Başlıklar</label>
+        <div class="chip-wrap" id="editTopicsChips"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-block" id="btnCancelEdit">İptal</button>
+        <button class="btn btn-emerald btn-block" id="btnSaveEdit">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SAVE PRESET MODAL ==================== -->
+  <div id="presetModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 class="modal-title">Çalışma Setini Kaydet</h3>
+      <div class="form-group">
+        <label class="form-label" for="presetNameInput">Set Adı</label>
+        <input type="text" id="presetNameInput" class="text-input" placeholder="Örn: Sıfatlar - Unuttuklarım" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-block" id="btnCancelPreset">İptal</button>
+        <button class="btn btn-indigo btn-block" id="btnConfirmPreset">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRMATION MODAL ==================== -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 class="modal-title" id="confirmTitle">Onay</h3>
+      <p id="confirmMessage" style="margin:0; color:var(--text-muted); font-weight:600; font-size:0.88rem; line-height:1.4;"></p>
+      <div class="modal-actions" id="confirmActions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         STORAGE KEYS & 28 STARTER ITEMS
+         ====================================================================== */
+      const KEYS = {
+        ITEMS: 'rusca_pratik_items_v3',
+        TOPICS: 'rusca_pratik_topics_v3',
+        PRESETS: 'rusca_pratik_presets_v3',
+        STATS: 'rusca_pratik_stats_v3',
+        SETTINGS: 'rusca_pratik_settings_v3',
+        LEGACY_V2: 'rusca_pratik_items_v2',
+        LEGACY_V1: 'rusca_pratik_items_v1'
+      };
+
+      const STARTER_TOPICS = ['Sıfatlar', 'Fiiller', '4. Hal', '6. Hal', 'Günlük Cümleler'];
+
+      const STARTER_ITEMS = [
+        // Words
+        { ru: 'новый', tr: 'yeni', type: 'word', topics: ['Sıfatlar'] },
+        { ru: 'большой', tr: 'büyük', type: 'word', topics: ['Sıfatlar'] },
+        { ru: 'красивый', tr: 'güzel', type: 'word', topics: ['Sıfatlar'] },
+        { ru: 'интересный', tr: 'ilginç', type: 'word', topics: ['Sıfatlar'] },
+        { ru: 'трудный', tr: 'zor', type: 'word', topics: ['Sıfatlar'] },
+        { ru: 'горячий', tr: 'sıcak', type: 'word', topics: ['Sıfatlar'] },
+        { ru: 'читать', tr: 'okumak', type: 'word', topics: ['Fiiller'] },
+        { ru: 'писать', tr: 'yazmak', type: 'word', topics: ['Fiiller'] },
+        { ru: 'говорить', tr: 'konuşmak', type: 'word', topics: ['Fiiller'] },
+        { ru: 'смотреть', tr: 'izlemek', type: 'word', topics: ['Fiiller'] },
+        { ru: 'учить', tr: 'öğrenmek // çalışmak', type: 'word', topics: ['Fiiller'] },
+        { ru: 'яблоко', tr: 'elma', type: 'word', topics: ['Günlük Cümleler'] },
+        { ru: 'книга', tr: 'kitap', type: 'word', topics: ['Günlük Cümleler'] },
+        { ru: 'город', tr: 'şehir', type: 'word', topics: ['Günlük Cümleler'] },
+        { ru: 'деревня', tr: 'köy', type: 'word', topics: ['Günlük Cümleler'] },
+
+        // Phrases (4th & 6th case)
+        { ru: 'новую книгу', tr: 'yeni kitabı', type: 'phrase', topics: ['Sıfatlar', '4. Hal'] },
+        { ru: 'большой город', tr: 'büyük şehri', type: 'phrase', topics: ['Sıfatlar', '4. Hal'] },
+        { ru: 'интересный фильм', tr: 'ilginç filmi', type: 'phrase', topics: ['Sıfatlar', '4. Hal'] },
+        { ru: 'горячий чай', tr: 'sıcak çayı', type: 'phrase', topics: ['Sıfatlar', '4. Hal'] },
+        { ru: 'в большом городе', tr: 'büyük şehirde', type: 'phrase', topics: ['Sıfatlar', '6. Hal'] },
+        { ru: 'в новой комнате', tr: 'yeni odada', type: 'phrase', topics: ['Sıfatlar', '6. Hal'] },
+        { ru: 'об интересной книге', tr: 'ilginç kitap hakkında', type: 'phrase', topics: ['Sıfatlar', '6. Hal'] },
+        { ru: 'в деревне', tr: 'köyde', type: 'phrase', topics: ['6. Hal'] },
+
+        // Sentences (including flexible-order long sentences)
+        { ru: 'Летом мы едим в деревне', tr: 'Yazın köyde yemek yeriz', type: 'sentence', topics: ['6. Hal', 'Günlük Cümleler'] },
+        { ru: 'Я читаю новую книгу в библиотеке', tr: 'Kütüphanede yeni kitap okuyorum', type: 'sentence', topics: ['Fiiller', '4. Hal', '6. Hal', 'Günlük Cümleler'] },
+        { ru: 'Сегодня вечером я учу русские слова дома', tr: 'Bu akşam evde Rusça kelimeler çalışıyorum', type: 'sentence', topics: ['Fiiller', 'Günlük Cümleler'] },
+        { ru: 'Мой друг живёт в большом городе', tr: 'Arkadaşım büyük şehirde yaşıyor', type: 'sentence', topics: ['Sıfatlar', '6. Hal', 'Günlük Cümleler'] },
+        { ru: 'Вчера мы смотрели интересный фильм', tr: 'Dün ilginç bir film izledik', type: 'sentence', topics: ['Fiiller', 'Sıfatlar', '4. Hal', 'Günlük Cümleler'] },
+        { ru: 'Утром я пью горячий чай на кухне', tr: 'Sabah mutfakta sıcak çay içiyorum', type: 'sentence', topics: ['Sıfatlar', '6. Hal', 'Günlük Cümleler'] }
+      ];
+
+      /* ======================================================================
+         APP STATE
+         ====================================================================== */
+      let items = [];
+      let topicsList = [];
+      let presets = [];
+      let userStats = { dailyXp: 0, streakDays: 0, lastPracticeDate: null };
+      let settings = {
+        darkMode: false,
+        soundEnabled: true,
+        distractorsEnabled: true,
+        autoForgotOnWrong: true,
+        flexOrder: true,
+        prioritizeForgot: true,
+        autoSpeak: false
+      };
+
+      // Study Builder State
+      let studyConfig = {
+        topics: [], // empty = ALL
+        topicLogic: 'OR', // 'OR' | 'AND'
+        statuses: { forgot: true, remembered: true, unseen: true },
+        types: { word: true, phrase: true, sentence: true },
+        mode: 'mixed', // 'mixed' | 'mc' | 'tr2ru' | 'ru2tr' | 'blank' | 'flashcard'
+        mcDir: 'mixed', // 'mixed' | 'ru2tr' | 'tr2ru'
+        blankStyle: 'choice', // 'choice' | 'type'
+        qLimit: 10 // 10 | 20 | 30 | 'ALL'
+      };
+
+      // Library State
+      let libFilter = { topic: 'ALL', status: 'all', search: '', blind: 'none' };
+
+      // Add Tab State
+      let selectedAddTopics = [];
+
+      // Active Session
+      let session = null;
+      let audioCtx = null;
+
+      /* ======================================================================
+         UTILITIES & NORMALIZATION
+         ====================================================================== */
+      function uid() {
+        return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function todayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function yesterdayStr() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function shuffle(arr) {
+        const c = arr.slice();
+        for (let i = c.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [c[i], c[j]] = [c[j], c[i]];
+        }
+        return c;
+      }
+
+      function tokenize(str) {
+        return String(str || '')
+          .replace(/[.,!?;:"'«»()[\]\-—…]+/g, ' ')
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+      }
+
+      function normalizeStr(str) {
+        return tokenize(str)
+          .join(' ')
+          .toLocaleLowerCase('tr-TR')
+          .replace(/ё/g, 'е');
+      }
+
+      function normalizeRuKey(str) {
+        return String(str || '')
+          .trim()
+          .replace(/[.?!…]+$/g, '')
+          .replace(/\s+/g, ' ')
+          .toLocaleLowerCase('ru-RU')
+          .replace(/ё/g, 'е');
+      }
+
+      function classifyType(ru, tr) {
+        const hasEndPunct = /[.?!]/.test(ru) || /[.?!]/.test(tr);
+        const ruWords = tokenize(ru).length;
+        if (hasEndPunct || ruWords >= 4) return 'sentence';
+        if (ruWords <= 1) return 'word';
+        return 'phrase';
+      }
+
+      function typeLabel(t) {
+        if (t === 'word') return 'Kelime';
+        if (t === 'phrase') return 'Kalıp / Hal';
+        return 'Cümle';
+      }
+
+      function primaryTr(tr) {
+        return String(tr || '').split('//')[0].trim();
+      }
+
+      function allTrVariants(tr) {
+        return String(tr || '').split('//').map(s => s.trim()).filter(Boolean);
+      }
+
+      /**
+       * KEY FEATURE 1: Flexible Word Order & Combination Acceptance
+       * Returns { ok: boolean, isAltOrder: boolean, refTarget: string }
+       */
+      function evaluateTextAnswer(userInput, targetRaw, flexOrderEnabled) {
+        const variants = allTrVariants(targetRaw);
+        const userNorm = normalizeStr(userInput);
+
+        // 1. Exact match check against any variant
+        for (const v of variants) {
+          if (userNorm === normalizeStr(v)) {
+            return { ok: true, isAltOrder: false, refTarget: v };
+          }
+        }
+
+        // 2. Flexible word order (exact multiset match)
+        if (flexOrderEnabled) {
+          const userSorted = tokenize(userNorm).sort().join(' ');
+          for (const v of variants) {
+            const targetSorted = tokenize(normalizeStr(v)).sort().join(' ');
+            if (userSorted && userSorted === targetSorted) {
+              return { ok: true, isAltOrder: true, refTarget: v };
+            }
+          }
+        }
+
+        return { ok: false, isAltOrder: false, refTarget: variants[0] || targetRaw };
+      }
+
+      /* ======================================================================
+         PERSISTENCE & MIGRATION
+         ====================================================================== */
+      function syncTopics() {
+        const set = new Set(topicsList.map(t => String(t).trim()).filter(Boolean));
+        items.forEach(it => (it.topics || []).forEach(t => { if (t && t.trim()) set.add(t.trim()); }));
+        if (set.size === 0) set.add('Genel');
+        topicsList = Array.from(set);
+      }
+
+      function normalizeRecord(raw) {
+        const ru = String(raw.ru || '').trim();
+        const tr = String(raw.tr || '').trim();
+        let topics = Array.isArray(raw.topics)
+          ? raw.topics.map(t => String(t).trim()).filter(Boolean)
+          : (raw.topic || raw.tag ? [String(raw.topic || raw.tag).trim()] : ['Genel']);
+        if (topics.length === 0) topics = ['Genel'];
+
+        const validTypes = ['word', 'phrase', 'sentence'];
+        const type = validTypes.includes(raw.type) ? raw.type : classifyType(ru, tr);
+
+        const validStatuses = ['unseen', 'remembered', 'forgot'];
+        const status = validStatuses.includes(raw.status) ? raw.status : 'unseen';
+
+        const st = raw.stats || {};
+        return {
+          id: raw.id || uid(),
+          ru,
+          tr,
+          type,
+          topics: Array.from(new Set(topics)),
+          status,
+          stats: {
+            correct: Number(st.correct ?? raw.correct ?? 0) || 0,
+            wrong: Number(st.wrong ?? raw.wrong ?? 0) || 0,
+            streak: Number(st.streak ?? 0) || 0,
+            lastReviewed: Number(st.lastReviewed ?? raw.lastSeen ?? 0) || 0
+          }
+        };
+      }
+
+      function loadData() {
+        try {
+          const rawV3 = localStorage.getItem(KEYS.ITEMS);
+          if (rawV3 !== null) {
+            items = (JSON.parse(rawV3) || []).map(normalizeRecord).filter(x => x.ru && x.tr);
+            topicsList = JSON.parse(localStorage.getItem(KEYS.TOPICS) || '[]') || [];
+            presets = JSON.parse(localStorage.getItem(KEYS.PRESETS) || '[]') || [];
+            syncTopics();
+          } else {
+            const legacy = localStorage.getItem(KEYS.LEGACY_V2) || localStorage.getItem(KEYS.LEGACY_V1);
+            if (legacy) {
+              items = (JSON.parse(legacy) || []).map(normalizeRecord).filter(x => x.ru && x.tr);
+              syncTopics();
+              saveAll();
+            } else {
+              topicsList = STARTER_TOPICS.slice();
+              items = STARTER_ITEMS.map((s, i) => normalizeRecord({ id: uid() + i, ...s }));
+              saveAll();
+            }
+          }
+
+          const rawStats = localStorage.getItem(KEYS.STATS);
+          if (rawStats) userStats = Object.assign(userStats, JSON.parse(rawStats));
+          if (userStats.lastPracticeDate && userStats.lastPracticeDate !== todayStr()) {
+            userStats.dailyXp = 0;
+            if (userStats.lastPracticeDate !== yesterdayStr()) userStats.streakDays = 0;
+            saveStats();
+          }
+
+          const rawSet = localStorage.getItem(KEYS.SETTINGS);
+          if (rawSet) settings = Object.assign(settings, JSON.parse(rawSet));
+        } catch (err) {
+          console.error('Data load error:', err);
+        }
+      }
+
+      function saveAll() {
+        try {
+          syncTopics();
+          localStorage.setItem(KEYS.ITEMS, JSON.stringify(items));
+          localStorage.setItem(KEYS.TOPICS, JSON.stringify(topicsList));
+          localStorage.setItem(KEYS.PRESETS, JSON.stringify(presets));
+        } catch (e) {
+          showToast('Depolama alanı dolu olabilir.', 'error');
+        }
+      }
+
+      function saveStats() {
+        try { localStorage.setItem(KEYS.STATS, JSON.stringify(userStats)); } catch (e) {}
+      }
+
+      function saveSettings() {
+        try { localStorage.setItem(KEYS.SETTINGS, JSON.stringify(settings)); } catch (e) {}
+      }
+
+      function recordXp(xp) {
+        const today = todayStr();
+        if (userStats.lastPracticeDate !== today) {
+          userStats.streakDays = userStats.lastPracticeDate === yesterdayStr() ? userStats.streakDays + 1 : 1;
+          userStats.dailyXp = 0;
+          userStats.lastPracticeDate = today;
+        }
+        userStats.dailyXp += xp;
+        saveStats();
+        renderHeader();
+      }
+
+      /* ======================================================================
+         AUDIO & TTS
+         ====================================================================== */
+      function playSound(kind) {
+        if (!settings.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const tone = (f, off, dur, type = 'triangle', vol = 0.13) => {
+            const now = audioCtx.currentTime + off;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            osc.connect(g); g.connect(audioCtx.destination);
+            osc.start(now); osc.stop(now + dur + 0.02);
+          };
+          if (kind === 'correct') { tone(523.25, 0, 0.1); tone(659.25, 0.08, 0.15); }
+          else if (kind === 'wrong') { tone(220, 0, 0.13, 'sawtooth', 0.08); tone(175, 0.1, 0.18, 'sawtooth', 0.08); }
+          else if (kind === 'finish') { tone(523.25, 0, 0.1); tone(659.25, 0.1, 0.1); tone(783.99, 0.2, 0.12); tone(1046.5, 0.32, 0.25); }
+          else if (kind === 'tap') { tone(440, 0, 0.03, 'sine', 0.04); }
+        } catch (e) {}
+      }
+
+      function speakRussian(text, rate = 1.0) {
+        if (!('speechSynthesis' in window)) {
+          showToast('Tarayıcın sesli okumayı desteklemiyor.', 'error');
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'ru-RU';
+          u.rate = rate;
+          const voices = window.speechSynthesis.getVoices();
+          const ruV = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ru'));
+          if (ruV) u.voice = ruV;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      /* ======================================================================
+         TOAST & CONFIRM MODAL
+         ====================================================================== */
+      let toastTimer = null;
+      function showToast(msg, type = '') {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = 'toast show' + (type ? ' ' + type : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function openConfirm(title, message, buttons) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        const actions = document.getElementById('confirmActions');
+        actions.innerHTML = '';
+        buttons.forEach(b => {
+          const btn = document.createElement('button');
+          btn.className = 'btn btn-block ' + (b.cls || 'btn-outline');
+          btn.textContent = b.label;
+          btn.addEventListener('click', () => {
+            document.getElementById('confirmModal').classList.remove('show');
+            if (b.onClick) b.onClick();
+          });
+          actions.appendChild(btn);
+        });
+        document.getElementById('confirmModal').classList.add('show');
+      }
+
+      /* ======================================================================
+         STUDY BUILDER FILTERING ENGINE
+         ====================================================================== */
+      function getMatchingStudyPool(cfg = studyConfig) {
+        const activeTypes = Object.keys(cfg.types).filter(k => cfg.types[k]);
+        const activeStatuses = Object.keys(cfg.statuses).filter(k => cfg.statuses[k]);
+
+        let pool = items.filter(it => {
+          if (!activeTypes.includes(it.type)) return false;
+          if (!activeStatuses.includes(it.status)) return false;
+
+          if (cfg.topics.length > 0) {
+            if (cfg.topicLogic === 'AND') {
+              if (!cfg.topics.every(t => it.topics.includes(t))) return false;
+            } else {
+              if (!cfg.topics.some(t => it.topics.includes(t))) return false;
+            }
+          }
+          return true;
+        });
+
+        // Mode-specific eligibility
+        if (['tr2ru', 'ru2tr', 'blank'].includes(cfg.mode)) {
+          pool = pool.filter(it => tokenize(it.ru).length >= 2 && tokenize(primaryTr(it.tr)).length >= 2);
+        }
+        return pool;
+      }
+
+      /* ======================================================================
+         RENDER: HEADER & TAB 1 (ÇALIŞ)
+         ====================================================================== */
+      function renderHeader() {
+        document.getElementById('hdrStreak').textContent = userStats.streakDays;
+        document.getElementById('hdrXp').textContent = userStats.dailyXp;
+      }
+
+      function applySettingsUI() {
+        document.documentElement.setAttribute('data-theme', settings.darkMode ? 'dark' : 'light');
+        document.getElementById('setDarkMode').checked = settings.darkMode;
+        document.getElementById('setSound').checked = settings.soundEnabled;
+        document.getElementById('setDistractors').checked = settings.distractorsEnabled;
+        document.getElementById('setAutoForgot').checked = settings.autoForgotOnWrong;
+        document.getElementById('optFlexOrder').checked = settings.flexOrder;
+        document.getElementById('optPrioritizeForgot').checked = settings.prioritizeForgot;
+        document.getElementById('optAutoSpeak').checked = settings.autoSpeak;
+      }
+
+      function renderStudyBuilder() {
+        // Presets
+        const pCard = document.getElementById('presetsCard');
+        const pRow = document.getElementById('presetsRow');
+        if (presets.length > 0) {
+          pCard.style.display = 'block';
+          pRow.innerHTML = presets.map(p => `
+            <div class="preset-chip" data-pid="${p.id}">
+              <span>${escapeHtml(p.name)}</span>
+              <button class="preset-del" data-delpid="${p.id}" title="Sil">×</button>
+            </div>
+          `).join('');
+          pRow.querySelectorAll('.preset-chip').forEach(el => {
+            el.addEventListener('click', (e) => {
+              if (e.target.dataset.delpid) {
+                presets = presets.filter(x => x.id !== e.target.dataset.delpid);
+                saveAll();
+                renderStudyBuilder();
+                return;
+              }
+              const found = presets.find(x => x.id === el.dataset.pid);
+              if (found) {
+                studyConfig = JSON.parse(JSON.stringify(found.config));
+                renderStudyBuilder();
+                showToast(`"${found.name}" yüklendi!`);
+              }
+            });
+          });
+        } else {
+          pCard.style.display = 'none';
+        }
+
+        // 1. Topic Chips
+        const tWrap = document.getElementById('studyTopicChips');
+        const isAll = studyConfig.topics.length === 0;
+        tWrap.innerHTML = [
+          `<button class="pill ${isAll ? 'active' : ''}" data-st="ALL">Tümü <span class="pill-cnt">${items.length}</span></button>`,
+          ...topicsList.map(t => {
+            const cnt = items.filter(i => i.topics.includes(t)).length;
+            const active = studyConfig.topics.includes(t);
+            return `<button class="pill ${active ? 'active' : ''}" data-st="${escapeHtml(t)}">${escapeHtml(t)} <span class="pill-cnt">${cnt}</span></button>`;
+          })
+        ].join('');
+
+        tWrap.querySelectorAll('.pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const t = btn.dataset.st;
+            if (t === 'ALL') {
+              studyConfig.topics = [];
+            } else {
+              if (studyConfig.topics.includes(t)) {
+                studyConfig.topics = studyConfig.topics.filter(x => x !== t);
+              } else {
+                studyConfig.topics.push(t);
+              }
+            }
+            renderStudyBuilder();
+          });
+        });
+
+        // OR / AND Toggle when 2+ topics selected
+        const logicBar = document.getElementById('topicLogicPills');
+        logicBar.style.display = studyConfig.topics.length >= 2 ? 'inline-flex' : 'none';
+        logicBar.querySelectorAll('.seg-pill').forEach(b => {
+          b.classList.toggle('active', b.dataset.logic === studyConfig.topicLogic);
+        });
+
+        // 2. Status Chips
+        document.querySelectorAll('#studyStatusChips .pill').forEach(btn => {
+          const st = btn.dataset.sstatus;
+          const on = Boolean(studyConfig.statuses[st]);
+          btn.classList.remove('active', 'active-rose', 'active-emerald');
+          if (on) {
+            if (st === 'forgot') btn.classList.add('active-rose');
+            else if (st === 'remembered') btn.classList.add('active-emerald');
+            else btn.classList.add('active');
+          }
+        });
+
+        // 3. Type Chips
+        document.querySelectorAll('#studyTypeChips .pill').forEach(btn => {
+          btn.classList.toggle('active-emerald', Boolean(studyConfig.types[btn.dataset.stype]));
+        });
+
+        // 4. Mode Grid & Sub-options
+        document.querySelectorAll('#studyModeGrid .mode-tile').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.smode === studyConfig.mode);
+        });
+        document.getElementById('mcSubOptions').style.display = studyConfig.mode === 'mc' ? 'flex' : 'none';
+        document.getElementById('blankSubOptions').style.display = studyConfig.mode === 'blank' ? 'flex' : 'none';
+
+        document.querySelectorAll('#mcDirPills .seg-pill').forEach(b => b.classList.toggle('active', b.dataset.mcdir === studyConfig.mcDir));
+        document.querySelectorAll('#blankStylePills .seg-pill').forEach(b => b.classList.toggle('active', b.dataset.bstyle === studyConfig.blankStyle));
+        document.querySelectorAll('#qCountPills .seg-pill').forEach(b => b.classList.toggle('active', String(studyConfig.qLimit) === b.dataset.qcnt));
+
+        // 5. Live Matching Counter
+        const pool = getMatchingStudyPool();
+        const minReq = (studyConfig.mode === 'mc' || studyConfig.mode === 'mixed') ? 2 : 1;
+        const matchEl = document.getElementById('liveMatchText');
+        const hintEl = document.getElementById('zeroMatchHint');
+        const launchBtn = document.getElementById('btnLaunchStudy');
+
+        if (pool.length >= minReq) {
+          matchEl.textContent = `${pool.length} öğe eşleşti`;
+          matchEl.style.color = 'var(--emerald-text)';
+          hintEl.style.display = 'none';
+          launchBtn.disabled = false;
+          launchBtn.textContent = `${pool.length} Öğe ile Çalışmaya Başla`;
+        } else {
+          matchEl.textContent = `${pool.length} öğe eşleşti (En az ${minReq} gerekli)`;
+          matchEl.style.color = 'var(--rose-text)';
+          hintEl.style.display = 'block';
+          let reason = 'Seçtiğin filtre kombinasyonuna uyan öğe yok.';
+          if (['tr2ru', 'ru2tr', 'blank'].includes(studyConfig.mode) && studyConfig.types.word && !studyConfig.types.phrase && !studyConfig.types.sentence) {
+            reason = 'Bu mod için en az 2 kelimelik Kalıp veya Cümle türünü açmalısın.';
+          } else if (studyConfig.topics.length >= 2 && studyConfig.topicLogic === 'AND') {
+            reason = 'Seçtiğin başlıkların ortak (VE) kesişiminde öğe yok. "Birleştir (VEYA)" deneyebilirsin.';
+          }
+          hintEl.innerHTML = `${reason} <button class="btn btn-outline btn-xs" id="btnQuickResetFilters" style="margin-left:6px;">Filtreleri Sıfırla</button>`;
+          document.getElementById('btnQuickResetFilters').addEventListener('click', () => {
+            studyConfig.topics = [];
+            studyConfig.statuses = { forgot: true, remembered: true, unseen: true };
+            studyConfig.types = { word: true, phrase: true, sentence: true };
+            renderStudyBuilder();
+          });
+          launchBtn.disabled = true;
+          launchBtn.textContent = 'Eşleşen Öğe Yok';
+        }
+      }
+
+      /* ======================================================================
+         TAB 2: KÜTÜPHANE (PAPER & PENCIL CHECKLIST)
+         ====================================================================== */
+      function getFilteredLibraryItems() {
+        const q = libFilter.search.trim().toLocaleLowerCase('tr-TR');
+        return items.filter(it => {
+          if (libFilter.topic !== 'ALL' && !it.topics.includes(libFilter.topic)) return false;
+          if (libFilter.status !== 'all' && it.status !== libFilter.status) return false;
+          if (q) {
+            const hit = it.ru.toLocaleLowerCase('ru-RU').includes(q)
+              || it.tr.toLocaleLowerCase('tr-TR').includes(q)
+              || it.topics.some(t => t.toLocaleLowerCase('tr-TR').includes(q));
+            if (!hit) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderLibrary() {
+        // Topic Pills with live mini stats (e.g. Sıfatlar 3✗ / 5✓)
+        const tRow = document.getElementById('libTopicPills');
+        tRow.innerHTML = [
+          `<button class="pill ${libFilter.topic === 'ALL' ? 'active' : ''}" data-lt="ALL">Tümü <span class="pill-cnt">${items.length}</span></button>`,
+          ...topicsList.map(t => {
+            const tItems = items.filter(i => i.topics.includes(t));
+            const fCnt = tItems.filter(i => i.status === 'forgot').length;
+            const rCnt = tItems.filter(i => i.status === 'remembered').length;
+            return `<button class="pill ${libFilter.topic === t ? 'active' : ''}" data-lt="${escapeHtml(t)}">${escapeHtml(t)} <span class="pill-cnt">${fCnt}✗ / ${rCnt}✓</span></button>`;
+          })
+        ].join('');
+
+        tRow.querySelectorAll('.pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            libFilter.topic = btn.dataset.lt;
+            renderLibrary();
+          });
+        });
+
+        // Status pills
+        document.querySelectorAll('#libStatusPills .pill').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lstatus === libFilter.status);
+        });
+
+        // Blind mode buttons
+        document.querySelectorAll('#blindModeBar .blind-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.blind === libFilter.blind);
+        });
+
+        // Ratio bar for current topic filter
+        const topicScope = libFilter.topic === 'ALL' ? items : items.filter(i => i.topics.includes(libFilter.topic));
+        const total = topicScope.length || 1;
+        const remCnt = topicScope.filter(i => i.status === 'remembered').length;
+        const forCnt = topicScope.filter(i => i.status === 'forgot').length;
+        const unsCnt = topicScope.filter(i => i.status === 'unseen').length;
+
+        document.getElementById('ratioRem').style.width = ((remCnt / total) * 100) + '%';
+        document.getElementById('ratioFor').style.width = ((forCnt / total) * 100) + '%';
+        document.getElementById('ratioUns').style.width = ((unsCnt / total) * 100) + '%';
+        document.getElementById('legRem').textContent = `✓ ${remCnt} Hatırlanan`;
+        document.getElementById('legFor').textContent = `✗ ${forCnt} Hatırlanmayan`;
+        document.getElementById('legUns').textContent = `• ${unsCnt} Yeni`;
+
+        // List items
+        const filtered = getFilteredLibraryItems();
+        const container = document.getElementById('libraryListContainer');
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="empty-state">Bu filtrede öğe bulunamadı.</div>';
+          return;
+        }
+
+        const blurRu = libFilter.blind === 'hideRu';
+        const blurTr = libFilter.blind === 'hideTr';
+
+        container.innerHTML = filtered.map(it => `
+          <div class="lib-item status-${it.status}">
+            <div class="lib-main-row">
+              <div class="lib-texts">
+                <div class="lib-ru-line">
+                  <button class="speaker-btn sm btn-lib-speak" data-ru="${escapeHtml(it.ru)}" title="Dinle">🔊</button>
+                  <span class="${blurRu ? 'blurred-text' : ''}">${escapeHtml(it.ru)}</span>
+                </div>
+                <div class="lib-tr-line">
+                  <span class="${blurTr ? 'blurred-text' : ''}">${escapeHtml(it.tr)}</span>
+                </div>
+              </div>
+              <div class="status-tap-group">
+                <button class="status-tap-btn rem ${it.status === 'remembered' ? 'active' : ''}" data-stid="${it.id}" data-stval="remembered" title="Hatırlıyorum">✓</button>
+                <button class="status-tap-btn for ${it.status === 'forgot' ? 'active' : ''}" data-stid="${it.id}" data-stval="forgot" title="Hatırlamıyorum">✗</button>
+              </div>
+            </div>
+            <div class="lib-footer-row">
+              <div class="chip-wrap" style="gap:4px;">
+                <button class="mini-badge clickable ${it.type} btn-cycle-type" data-id="${it.id}" title="Türü değiştir">${typeLabel(it.type)}</button>
+                ${it.topics.map(t => `<span class="mini-badge">${escapeHtml(t)}</span>`).join('')}
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="icon-btn btn-edit-item" data-id="${it.id}" style="width:32px; height:32px;" title="Düzenle">✏️</button>
+                <button class="icon-btn btn-del-item" data-id="${it.id}" style="width:32px; height:32px;" title="Sil">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        // Bind events
+        container.querySelectorAll('.blurred-text').forEach(el => {
+          el.addEventListener('click', () => el.classList.toggle('revealed'));
+        });
+
+        container.querySelectorAll('.btn-lib-speak').forEach(b => {
+          b.addEventListener('click', (e) => { e.stopPropagation(); speakRussian(b.dataset.ru, 1.0); });
+        });
+
+        container.querySelectorAll('.status-tap-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = items.find(x => x.id === btn.dataset.stid);
+            if (!it) return;
+            const targetVal = btn.dataset.stval;
+            it.status = it.status === targetVal ? 'unseen' : targetVal;
+            playSound('tap');
+            saveAll();
+            renderLibrary();
+            renderStudyBuilder();
+          });
+        });
+
+        container.querySelectorAll('.btn-cycle-type').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = items.find(x => x.id === btn.dataset.id);
+            if (!it) return;
+            const order = ['word', 'phrase', 'sentence'];
+            it.type = order[(order.indexOf(it.type) + 1) % order.length];
+            saveAll();
+            renderLibrary();
+            renderStudyBuilder();
+            showToast(`Tür: ${typeLabel(it.type)}`);
+          });
+        });
+
+        container.querySelectorAll('.btn-edit-item').forEach(b => b.addEventListener('click', () => openEditModal(b.dataset.id)));
+        container.querySelectorAll('.btn-del-item').forEach(b => {
+          b.addEventListener('click', () => {
+            const it = items.find(x => x.id === b.dataset.id);
+            if (!it) return;
+            openConfirm('Öğeyi Sil', `"${it.ru}" kalıcı olarak silinecek.`, [
+              { label: 'Vazgeç', cls: 'btn-outline' },
+              {
+                label: 'Sil', cls: 'btn-rose', onClick: () => {
+                  items = items.filter(x => x.id !== it.id);
+                  saveAll(); renderLibrary(); renderStudyBuilder();
+                  showToast('Silindi.');
+                }
+              }
+            ]);
+          });
+        });
+      }
+
+      /* ======================================================================
+         TAB 3: EKLE (EFFORTLESS MULTI-TOPIC IMPORT)
+         ====================================================================== */
+      function renderAddTab() {
+        if (selectedAddTopics.length === 0 && topicsList.length > 0) {
+          selectedAddTopics = [topicsList[0]];
+        }
+        const wrap = document.getElementById('addTopicChips');
+        wrap.innerHTML = topicsList.map(t => `
+          <button class="pill ${selectedAddTopics.includes(t) ? 'active' : ''}" data-at="${escapeHtml(t)}">${escapeHtml(t)}</button>
+        `).join('');
+
+        wrap.querySelectorAll('.pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const t = btn.dataset.at;
+            if (selectedAddTopics.includes(t)) {
+              if (selectedAddTopics.length === 1) {
+                showToast('En az bir hedef başlık seçili olmalı.', 'error');
+                return;
+              }
+              selectedAddTopics = selectedAddTopics.filter(x => x !== t);
+            } else {
+              selectedAddTopics.push(t);
+            }
+            renderAddTab();
+            updateImportPreview();
+          });
+        });
+        updateImportPreview();
+      }
+
+      function cleanLineText(s) {
+        return String(s || '')
+          .replace(/\[\d+\]/g, '') // strip NotebookLM [1] citations
+          .replace(/^[\s\-*•\d.)]+/, '') // strip bullets / numbering
+          .replace(/\*\*/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function parseImportInput(rawText) {
+        const trimmed = rawText.trim();
+        if (!trimmed) return [];
+
+        // Try JSON array first
+        if (trimmed.startsWith('[')) {
+          try {
+            const arr = JSON.parse(trimmed);
+            if (Array.isArray(arr)) {
+              return arr.map(o => ({
+                ru: cleanLineText(o.ru),
+                tr: cleanLineText(o.tr),
+                extraTopics: Array.isArray(o.topics) ? o.topics : []
+              })).filter(x => x.ru && x.tr);
+            }
+          } catch (e) {}
+        }
+
+        const out = [];
+        for (const rawLine of trimmed.split(/\r?\n/)) {
+          const line = cleanLineText(rawLine);
+          if (!line) continue;
+          let parts = null;
+          if (line.includes('|')) parts = line.split('|');
+          else if (line.includes('\t')) parts = line.split('\t');
+          else if (line.includes(' — ')) parts = line.split(' — ');
+          else if (line.includes(' - ')) parts = line.split(' - ');
+          else if (line.includes(' = ')) parts = line.split(' = ');
+
+          if (parts && parts.length >= 2) {
+            const ru = parts[0].trim();
+            const tr = parts.slice(1).join(' ').trim();
+            if (ru && tr) out.push({ ru, tr, extraTopics: [] });
+          }
+        }
+        return out;
+      }
+
+      function updateImportPreview() {
+        const box = document.getElementById('bulkPreviewBox');
+        const parsed = parseImportInput(document.getElementById('bulkTextarea').value);
+        if (parsed.length === 0) {
+          box.textContent = 'Satır yapıştırdığında canlı analiz burada görünür. Madde işaretleri ve [1] kaynak numaraları otomatik temizlenir.';
+          return;
+        }
+        const existingMap = new Map(items.map(it => [normalizeRuKey(it.ru), it]));
+        let nNew = 0, nLinked = 0, nSkip = 0;
+        const seen = new Set();
+
+        parsed.forEach(p => {
+          const k = normalizeRuKey(p.ru);
+          if (seen.has(k)) { nSkip++; return; }
+          seen.add(k);
+          const ex = existingMap.get(k);
+          const targetTopics = Array.from(new Set([...selectedAddTopics, ...p.extraTopics]));
+          if (!ex) nNew++;
+          else if (targetTopics.some(t => !ex.topics.includes(t))) nLinked++;
+          else nSkip++;
+        });
+
+        box.innerHTML = `Algılanan: <strong>${parsed.length}</strong> satır → <strong>${nNew}</strong> yeni eklenecek • <strong>${nLinked}</strong> mevcut kayıt yeni başlığa bağlanacak • <strong>${nSkip}</strong> zaten mevcut`;
+      }
+
+      function handleBulkImport() {
+        const parsed = parseImportInput(document.getElementById('bulkTextarea').value);
+        if (parsed.length === 0) {
+          showToast('Geçerli satır bulunamadı. Format: Rusça | Türkçe', 'error');
+          return;
+        }
+        const typeOverride = document.getElementById('importTypeOverride').value;
+        const statusOverride = document.getElementById('importStatusOverride').value;
+
+        let nNew = 0, nLinked = 0, nSkip = 0;
+        parsed.forEach(p => {
+          const k = normalizeRuKey(p.ru);
+          const targetTopics = Array.from(new Set([...selectedAddTopics, ...p.extraTopics]));
+          const ex = items.find(x => normalizeRuKey(x.ru) === k);
+          if (ex) {
+            let linked = false;
+            targetTopics.forEach(t => {
+              if (!ex.topics.includes(t)) { ex.topics.push(t); linked = true; }
+            });
+            if (linked) nLinked++;
+            else nSkip++;
+          } else {
+            items.unshift({
+              id: uid(),
+              ru: p.ru,
+              tr: p.tr,
+              type: typeOverride === 'auto' ? classifyType(p.ru, p.tr) : typeOverride,
+              topics: targetTopics,
+              status: statusOverride,
+              stats: { correct: 0, wrong: 0, streak: 0, lastReviewed: 0 }
+            });
+            nNew++;
+          }
+        });
+
+        saveAll();
+        document.getElementById('bulkTextarea').value = '';
+        updateImportPreview();
+        renderStudyBuilder();
+        renderLibrary();
+        showToast(`${nNew} yeni eklendi • ${nLinked} mevcut kayıt başlığa bağlandı • ${nSkip} atlandı`, 'success');
+      }
+
+      /* ======================================================================
+         QUIZ ENGINE & QUESTION BUILDERS
+         ====================================================================== */
+      function pickSessionItems(pool, limit) {
+        // Weighted selection: prioritize 'forgot' 3x if enabled
+        const weighted = pool.map(it => {
+          let score = Math.random() * 10;
+          if (settings.prioritizeForgot && it.status === 'forgot') score -= 12;
+          else if (it.status === 'unseen') score -= 3;
+          return { it, score };
+        });
+        weighted.sort((a, b) => a.score - b.score);
+        const take = limit === 'ALL' ? weighted.length : Math.min(Number(limit), weighted.length);
+        return shuffle(weighted.slice(0, take).map(w => w.it));
+      }
+
+      function buildMcQ(item) {
+        const dir = studyConfig.mcDir === 'mixed' ? (Math.random() < 0.5 ? 'ru2tr' : 'tr2ru') : studyConfig.mcDir;
+        // STRICT SAME-TYPE DISTRACTORS
+        const sameTypePool = items.filter(x => x.id !== item.id && x.type === item.type);
+        const distractors = shuffle(sameTypePool).slice(0, 3);
+        const options = shuffle([item, ...distractors]).map(opt => ({
+          id: opt.id,
+          label: dir === 'ru2tr' ? primaryTr(opt.tr) : opt.ru,
+          isCorrect: opt.id === item.id
+        }));
+        return { qType: 'mc', item, dir, options, selectedId: null };
+      }
+
+      function buildBlankQ(item) {
+        const rawTokens = item.ru.trim().split(/\s+/);
+        const parsed = rawTokens.map((tok, idx) => {
+          const m = tok.match(/^([^А-Яа-яЁёA-Za-z0-9-]*)([А-Яа-яЁёA-Za-z0-9-]+)([^А-Яа-яЁёA-Za-z0-9-]*)$/);
+          return m ? { idx, pre: m[1], word: m[2], post: m[3] } : { idx, pre: '', word: tok, post: '' };
+        });
+        let cands = parsed.filter(p => p.word.length >= 3);
+        if (cands.length === 0) cands = parsed.filter(p => p.word.length >= 1);
+        const target = cands[Math.floor(Math.random() * cands.length)];
+
+        const targetLow = target.word.toLocaleLowerCase('ru-RU');
+        const pool = [];
+        items.forEach(it => tokenize(it.ru).forEach(w => {
+          if (w.toLocaleLowerCase('ru-RU') !== targetLow && w.length >= 2) pool.push(w);
+        }));
+        const unique = Array.from(new Set(pool)).sort((a, b) => Math.abs(a.length - target.word.length) - Math.abs(b.length - target.word.length));
+        const distractors = shuffle(unique.slice(0, 14)).slice(0, 3);
+
+        const isCap = target.word[0] === target.word[0].toLocaleUpperCase('ru-RU') && target.word[0] !== target.word[0].toLocaleLowerCase('ru-RU');
+        const fmt = w => isCap ? w[0].toLocaleUpperCase('ru-RU') + w.slice(1) : w.toLocaleLowerCase('ru-RU');
+
+        return {
+          qType: 'blank',
+          item,
+          parsedTokens: parsed,
+          targetIdx: target.idx,
+          targetWord: target.word,
+          choices: shuffle([target.word, ...distractors.map(fmt)]),
+          selectedChoice: null,
+          typedValue: ''
+        };
+      }
+
+      function buildSentenceQ(item, mode) {
+        const isTr2Ru = mode === 'tr2ru';
+        const targetText = isTr2Ru ? item.ru : primaryTr(item.tr);
+        const correctTokens = tokenize(targetText);
+        let distractors = [];
+
+        if (settings.distractorsEnabled) {
+          const ex = new Set(correctTokens.map(t => t.toLocaleLowerCase('tr-TR')));
+          const cand = [];
+          items.forEach(it => tokenize(isTr2Ru ? it.ru : primaryTr(it.tr)).forEach(w => {
+            if (!ex.has(w.toLocaleLowerCase('tr-TR')) && w.length >= 2) cand.push(w);
+          }));
+          distractors = shuffle(Array.from(new Set(cand))).slice(0, correctTokens.length <= 3 ? 2 : 3);
+        }
+
+        const bank = shuffle([...correctTokens, ...distractors]).map((w, i) => ({
+          id: 'tk_' + i + '_' + Math.random().toString(36).slice(2, 5),
+          word: w,
+          used: false
+        }));
+        return { qType: mode, item, bank, chosen: [] };
+      }
+
+      function startSession(customPool = null, forcedMode = null) {
+        const mode = forcedMode || studyConfig.mode;
+        const pool = customPool || getMatchingStudyPool();
+        const picked = pickSessionItems(pool, customPool ? 'ALL' : studyConfig.qLimit);
+
+        let queue = [];
+        if (mode === 'mc') queue = picked.map(buildMcQ);
+        else if (mode === 'blank') queue = picked.map(buildBlankQ);
+        else if (mode === 'tr2ru' || mode === 'ru2tr') queue = picked.map(it => buildSentenceQ(it, mode));
+        else if (mode === 'flashcard') queue = picked.map(it => ({ qType: 'flashcard', item: it, revealed: false }));
+        else {
+          queue = picked.map(it => {
+            const canMulti = tokenize(it.ru).length >= 2 && tokenize(primaryTr(it.tr)).length >= 2;
+            if (!canMulti) return buildMcQ(it);
+            const r = Math.random();
+            if (r < 0.28) return buildBlankQ(it);
+            if (r < 0.54) return buildSentenceQ(it, 'tr2ru');
+            if (r < 0.80) return buildSentenceQ(it, 'ru2tr');
+            return buildMcQ(it);
+          });
+        }
+
+        session = {
+          mode,
+          queue,
+          index: 0,
+          correct: 0,
+          wrong: 0,
+          xp: 0,
+          missed: [],
+          answered: false,
+          lastResult: null
+        };
+
+        const overlay = document.getElementById('sessionOverlay');
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden', 'false');
+        renderQuestion();
+      }
+
+      function closeSession() {
+        const overlay = document.getElementById('sessionOverlay');
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.getElementById('feedbackBanner').classList.remove('show', 'correct', 'wrong');
+        session = null;
+        renderStudyBuilder();
+        renderLibrary();
+      }
+
+      function renderInlineStatusHtml(item) {
+        return `
+          <div class="inline-status-pills">
+            <button class="inline-st-btn rem ${item.status === 'remembered' ? 'active' : ''}" data-qst="remembered">✓ Hatırlıyorum</button>
+            <button class="inline-st-btn for ${item.status === 'forgot' ? 'active' : ''}" data-qst="forgot">✗ Hatırlamıyorum</button>
+          </div>
+        `;
+      }
+
+      function bindInlineStatus(item) {
+        document.querySelectorAll('.inline-st-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const v = btn.dataset.qst;
+            item.status = item.status === v ? 'unseen' : v;
+            saveAll();
+            document.querySelectorAll('.inline-st-btn').forEach(b => {
+              b.classList.toggle('active', item.status === b.dataset.qst);
+            });
+          });
+        });
+      }
+
+      function renderQuestion() {
+        if (!session) return;
+        const body = document.getElementById('sessionBody');
+        const banner = document.getElementById('feedbackBanner');
+        banner.classList.remove('show', 'correct', 'wrong');
+        document.getElementById('liveCorrect').textContent = `✓${session.correct}`;
+        document.getElementById('liveWrong').textContent = `✗${session.wrong}`;
+
+        if (session.index >= session.queue.length) {
+          renderSummary();
+          return;
+        }
+
+        const q = session.queue[session.index];
+        session.answered = false;
+        document.getElementById('sessionProgressFill').style.width = Math.round((session.index / session.queue.length) * 100) + '%';
+
+        const footer = document.getElementById('sessionFooter');
+        const checkBtn = document.getElementById('btnCheckAnswer');
+        footer.style.display = q.qType === 'flashcard' ? 'none' : 'block';
+        checkBtn.disabled = true;
+
+        if (settings.autoSpeak && (q.qType === 'ru2tr' || q.qType === 'flashcard' || (q.qType === 'mc' && q.dir === 'ru2tr'))) {
+          speakRussian(q.item.ru, 1.0);
+        }
+
+        if (q.qType === 'flashcard') {
+          body.innerHTML = `
+            <div class="q-top-bar">
+              <span class="q-badge">Hızlı Flaş Kart (${session.index + 1}/${session.queue.length})</span>
+              ${renderInlineStatusHtml(q.item)}
+            </div>
+            <div class="flashcard" id="flashcardEl">
+              <div class="tts-group">
+                <button class="speaker-btn" id="btnFcSpeak">🔊</button>
+                <button class="speaker-btn slow" id="btnFcSpeakSlow">🐢 0.7x</button>
+              </div>
+              <div class="flashcard-front">${escapeHtml(q.item.ru)}</div>
+              ${q.revealed
+                ? `<div class="flashcard-back">${escapeHtml(q.item.tr)}</div>`
+                : `<div style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">Cevabı görmek için karta dokun</div>`}
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <button class="btn btn-rose" id="btnFcForgot">✗ Hatırlamadım</button>
+              <button class="btn btn-emerald" id="btnFcRemembered">✓ Hatırladım</button>
+            </div>
+          `;
+          bindInlineStatus(q.item);
+          document.getElementById('btnFcSpeak').addEventListener('click', (e) => { e.stopPropagation(); speakRussian(q.item.ru, 1.0); });
+          document.getElementById('btnFcSpeakSlow').addEventListener('click', (e) => { e.stopPropagation(); speakRussian(q.item.ru, 0.7); });
+          document.getElementById('flashcardEl').addEventListener('click', () => { q.revealed = !q.revealed; renderQuestion(); });
+
+          document.getElementById('btnFcRemembered').addEventListener('click', () => {
+            q.item.status = 'remembered';
+            q.item.stats.correct += 1;
+            q.item.stats.streak += 1;
+            q.item.stats.lastReviewed = Date.now();
+            session.correct += 1;
+            session.xp += 8;
+            playSound('correct');
+            saveAll();
+            session.index += 1;
+            renderQuestion();
+          });
+          document.getElementById('btnFcForgot').addEventListener('click', () => {
+            q.item.status = 'forgot';
+            q.item.stats.wrong += 1;
+            q.item.stats.streak = 0;
+            q.item.stats.lastReviewed = Date.now();
+            session.wrong += 1;
+            if (!session.missed.some(m => m.id === q.item.id)) session.missed.push(q.item);
+            playSound('wrong');
+            saveAll();
+            session.index += 1;
+            renderQuestion();
+          });
+          return;
+        }
+
+        if (q.qType === 'mc') {
+          const isRu = q.dir === 'ru2tr';
+          body.innerHTML = `
+            <div class="q-top-bar">
+              <span class="q-badge">${isRu ? 'RU → TR' : 'TR → RU'} • ${typeLabel(q.item.type)}</span>
+              ${renderInlineStatusHtml(q.item)}
+            </div>
+            <div class="q-prompt-box">
+              <div class="q-prompt-top">
+                <div class="q-prompt-text">${escapeHtml(isRu ? q.item.ru : primaryTr(q.item.tr))}</div>
+                ${isRu ? `<div class="tts-group"><button class="speaker-btn" id="btnQSpeak">🔊</button><button class="speaker-btn slow" id="btnQSpeakSlow">🐢 0.7x</button></div>` : ''}
+              </div>
+            </div>
+            <div class="mc-grid" id="mcGrid">
+              ${q.options.map((o, i) => `<button class="mc-option" data-oid="${o.id}"><span class="mc-key">${i + 1}</span><span>${escapeHtml(o.label)}</span></button>`).join('')}
+            </div>
+          `;
+          bindInlineStatus(q.item);
+          if (isRu) {
+            document.getElementById('btnQSpeak').addEventListener('click', () => speakRussian(q.item.ru, 1.0));
+            document.getElementById('btnQSpeakSlow').addEventListener('click', () => speakRussian(q.item.ru, 0.7));
+          }
+          body.querySelectorAll('.mc-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (session.answered) return;
+              playSound('tap');
+              q.selectedId = btn.dataset.oid;
+              body.querySelectorAll('.mc-option').forEach(b => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              checkBtn.disabled = false;
+            });
+          });
+        } else if (q.qType === 'blank') {
+          const sentHtml = q.parsedTokens.map(p => {
+            if (p.idx === q.targetIdx) {
+              const fill = studyConfig.blankStyle === 'choice' && q.selectedChoice ? escapeHtml(q.selectedChoice) : '_____';
+              return `${escapeHtml(p.pre)}<span class="blank-slot ${studyConfig.blankStyle === 'choice' && q.selectedChoice ? 'filled' : ''}" id="blankSlotEl">${fill}</span>${escapeHtml(p.post)}`;
+            }
+            return escapeHtml(p.pre + p.word + p.post);
+          }).join(' ');
+
+          body.innerHTML = `
+            <div class="q-top-bar">
+              <span class="q-badge">Boşluk Doldurma</span>
+              ${renderInlineStatusHtml(q.item)}
+            </div>
+            <div class="q-prompt-box">
+              <div class="q-prompt-top">
+                <div class="blank-sentence">${sentHtml}</div>
+                <div class="tts-group"><button class="speaker-btn" id="btnQSpeak">🔊</button><button class="speaker-btn slow" id="btnQSpeakSlow">🐢 0.7x</button></div>
+              </div>
+              <div class="q-sub-tr">${escapeHtml(primaryTr(q.item.tr))}</div>
+            </div>
+            <div id="blankArea"></div>
+          `;
+          bindInlineStatus(q.item);
+          document.getElementById('btnQSpeak').addEventListener('click', () => speakRussian(q.item.ru, 1.0));
+          document.getElementById('btnQSpeakSlow').addEventListener('click', () => speakRussian(q.item.ru, 0.7));
+
+          const area = document.getElementById('blankArea');
+          if (studyConfig.blankStyle === 'choice') {
+            area.innerHTML = `<div class="blank-choices-grid">${q.choices.map(c => `<button class="blank-choice-btn ${q.selectedChoice === c ? 'selected' : ''}" data-ch="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('')}</div>`;
+            area.querySelectorAll('.blank-choice-btn').forEach(btn => {
+              btn.addEventListener('click', () => {
+                if (session.answered) return;
+                playSound('tap');
+                q.selectedChoice = btn.dataset.ch;
+                area.querySelectorAll('.blank-choice-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                const slot = document.getElementById('blankSlotEl');
+                slot.textContent = q.selectedChoice;
+                slot.classList.add('filled');
+                checkBtn.disabled = false;
+              });
+            });
+          } else {
+            area.innerHTML = `
+              <div style="display:flex; flex-direction:column; gap:9px;">
+                <input type="text" id="blankTypeInput" class="text-input" placeholder="Eksik Rusça kelimeyi yaz..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${escapeHtml(q.typedValue)}" />
+                <button class="btn btn-outline btn-sm" id="btnBlankHint" style="align-self:flex-start;">💡 İpucu (İlk 2 Harf)</button>
+              </div>
+            `;
+            const inp = document.getElementById('blankTypeInput');
+            inp.focus();
+            inp.addEventListener('input', () => { q.typedValue = inp.value; checkBtn.disabled = !inp.value.trim(); });
+            inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && inp.value.trim() && !session.answered) checkAnswer(); });
+            document.getElementById('btnBlankHint').addEventListener('click', () => {
+              inp.value = q.targetWord.slice(0, 2);
+              q.typedValue = inp.value;
+              inp.focus();
+              checkBtn.disabled = false;
+            });
+          }
+        } else {
+          // Sentence Builder: tr2ru | ru2tr
+          const isTr2Ru = q.qType === 'tr2ru';
+          body.innerHTML = `
+            <div class="q-top-bar">
+              <span class="q-badge">${isTr2Ru ? 'TR → RU Cümle Kur' : 'RU → TR Cümle Kur'}</span>
+              ${renderInlineStatusHtml(q.item)}
+            </div>
+            <div class="q-prompt-box">
+              <div class="q-prompt-top">
+                <div class="q-prompt-text">${escapeHtml(isTr2Ru ? primaryTr(q.item.tr) : q.item.ru)}</div>
+                ${!isTr2Ru ? `<div class="tts-group"><button class="speaker-btn" id="btnQSpeak">🔊</button><button class="speaker-btn slow" id="btnQSpeakSlow">🐢 0.7x</button></div>` : ''}
+              </div>
+            </div>
+            <div class="answer-zone" id="answerZone"></div>
+            <div class="word-bank" id="wordBank"></div>
+          `;
+          bindInlineStatus(q.item);
+          if (!isTr2Ru) {
+            document.getElementById('btnQSpeak').addEventListener('click', () => speakRussian(q.item.ru, 1.0));
+            document.getElementById('btnQSpeakSlow').addEventListener('click', () => speakRussian(q.item.ru, 0.7));
+          }
+          renderBuilder(q);
+        }
+      }
+
+      function renderBuilder(q) {
+        const az = document.getElementById('answerZone');
+        const wb = document.getElementById('wordBank');
+        if (!az || !wb) return;
+
+        if (q.chosen.length === 0) {
+          az.classList.remove('has-items');
+          az.innerHTML = '<span class="answer-placeholder">Kelimelere sırayla dokun...</span>';
+        } else {
+          az.classList.add('has-items');
+          az.innerHTML = q.chosen.map(t => `<button class="word-tile in-answer" data-tid="${t.id}">${escapeHtml(t.word)}</button>`).join('');
+          az.querySelectorAll('.word-tile').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (session.answered) return;
+              playSound('tap');
+              q.chosen = q.chosen.filter(x => x.id !== btn.dataset.tid);
+              const bk = q.bank.find(x => x.id === btn.dataset.tid);
+              if (bk) bk.used = false;
+              renderBuilder(q);
+            });
+          });
+        }
+
+        wb.innerHTML = q.bank.map(t => `<button class="word-tile ${t.used ? 'used' : ''}" data-tid="${t.id}" ${t.used ? 'disabled' : ''}>${escapeHtml(t.word)}</button>`).join('');
+        wb.querySelectorAll('.word-tile:not(.used)').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (session.answered) return;
+            playSound('tap');
+            const bk = q.bank.find(x => x.id === btn.dataset.tid);
+            if (bk && !bk.used) { bk.used = true; q.chosen.push(bk); renderBuilder(q); }
+          });
+        });
+
+        document.getElementById('btnCheckAnswer').disabled = q.chosen.length === 0;
+      }
+
+      function checkAnswer() {
+        if (!session || session.answered) return;
+        const q = session.queue[session.index];
+        session.answered = true;
+
+        let isCorrect = false;
+        let isAltOrder = false;
+        let title = '';
+        let answerLine = '';
+        let subLine = '';
+
+        if (q.qType === 'mc') {
+          const opt = q.options.find(o => o.id === q.selectedId);
+          isCorrect = Boolean(opt && opt.isCorrect);
+          answerLine = `${q.item.ru} — ${primaryTr(q.item.tr)}`;
+          document.querySelectorAll('#mcGrid .mc-option').forEach(btn => {
+            const o = q.options.find(x => x.id === btn.dataset.oid);
+            btn.disabled = true;
+            if (o.isCorrect) btn.classList.add('correct');
+            else if (o.id === q.selectedId && !isCorrect) btn.classList.add('wrong');
+          });
+        } else if (q.qType === 'blank') {
+          const userVal = studyConfig.blankStyle === 'choice' ? (q.selectedChoice || '') : (q.typedValue || '');
+          const res = evaluateTextAnswer(userVal, q.targetWord, settings.flexOrder);
+          isCorrect = res.ok;
+          answerLine = `${q.targetWord}  (${q.item.ru})`;
+          if (studyConfig.blankStyle === 'choice') {
+            document.querySelectorAll('.blank-choice-btn').forEach(btn => {
+              btn.disabled = true;
+              if (normalizeStr(btn.dataset.ch) === normalizeStr(q.targetWord)) btn.classList.add('correct');
+              else if (btn.dataset.ch === q.selectedChoice && !isCorrect) btn.classList.add('wrong');
+            });
+          } else {
+            const inp = document.getElementById('blankTypeInput');
+            if (inp) inp.disabled = true;
+          }
+        } else {
+          // Sentence Builder with Flexible Word Order
+          const userStr = q.chosen.map(t => t.word).join(' ');
+          const targetRaw = q.qType === 'tr2ru' ? q.item.ru : q.item.tr;
+          const res = evaluateTextAnswer(userStr, targetRaw, settings.flexOrder);
+          isCorrect = res.ok;
+          isAltOrder = res.isAltOrder;
+          answerLine = isAltOrder ? `Referans sıra: ${res.refTarget}` : res.refTarget;
+          subLine = q.qType === 'tr2ru' ? primaryTr(q.item.tr) : q.item.ru;
+        }
+
+        // Update item stats & auto-status
+        q.item.stats.lastReviewed = Date.now();
+        if (isCorrect) {
+          q.item.stats.correct += 1;
+          q.item.stats.streak += 1;
+          if (q.item.status === 'forgot' && q.item.stats.streak >= 2) {
+            q.item.status = 'remembered';
+          }
+          session.correct += 1;
+          session.xp += 10;
+          playSound('correct');
+          title = isAltOrder ? '✓ Doğru kabul edildi (Alternatif sıra!)' : 'Harika! Doğru 🎉';
+        } else {
+          q.item.stats.wrong += 1;
+          q.item.stats.streak = 0;
+          if (settings.autoForgotOnWrong) q.item.status = 'forgot';
+          session.wrong += 1;
+          if (!session.missed.some(m => m.id === q.item.id)) session.missed.push(q.item);
+          playSound('wrong');
+          title = 'Doğrusu:';
+        }
+        saveAll();
+
+        session.lastResult = { isCorrect, item: q.item };
+        document.getElementById('liveCorrect').textContent = `✓${session.correct}`;
+        document.getElementById('liveWrong').textContent = `✗${session.wrong}`;
+
+        const banner = document.getElementById('feedbackBanner');
+        banner.classList.remove('correct', 'wrong');
+        banner.classList.add(isCorrect ? 'correct' : 'wrong', 'show');
+        document.getElementById('feedbackTitle').textContent = title;
+        document.getElementById('feedbackAnswer').textContent = answerLine;
+        document.getElementById('feedbackSub').textContent = subLine;
+        document.getElementById('btnOverrideCorrect').style.display = isCorrect ? 'none' : 'block';
+        document.getElementById('btnContinue').className = 'btn btn-block ' + (isCorrect ? 'btn-emerald' : 'btn-rose');
+      }
+
+      function renderSummary() {
+        document.getElementById('sessionProgressFill').style.width = '100%';
+        document.getElementById('sessionFooter').style.display = 'none';
+        document.getElementById('feedbackBanner').classList.remove('show');
+
+        const total = session.correct + session.wrong;
+        const pct = total > 0 ? Math.round((session.correct / total) * 100) : 100;
+        recordXp(session.xp);
+        playSound('finish');
+
+        const missedHtml = session.missed.length > 0 ? `
+          <div class="missed-list">
+            <div class="section-label" style="margin-bottom:6px;">Yanlış / Hatırlanmayanlar (${session.missed.length})</div>
+            ${session.missed.map(m => `
+              <div class="missed-item">
+                <div style="flex:1; min-width:0;">
+                  <div style="font-weight:800; font-size:0.9rem;">${escapeHtml(m.ru)}</div>
+                  <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(primaryTr(m.tr))}</div>
+                </div>
+                <div class="status-tap-group">
+                  <button class="status-tap-btn rem ${m.status === 'remembered' ? 'active' : ''}" data-mstid="${m.id}" data-mstval="remembered" style="width:36px; height:36px; font-size:1rem;">✓</button>
+                  <button class="status-tap-btn for ${m.status === 'forgot' ? 'active' : ''}" data-mstid="${m.id}" data-mstval="forgot" style="width:36px; height:36px; font-size:1rem;">✗</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <button class="btn btn-indigo btn-block" id="btnRetryMissed">Sadece Yanlışları Tekrar Çalış</button>
+        ` : '';
+
+        const body = document.getElementById('sessionBody');
+        body.innerHTML = `
+          <div class="summary-box">
+            <div style="font-size:2.8rem;">🏆</div>
+            <div>
+              <h2 style="margin:0 0 4px 0; font-size:1.35rem; font-weight:900;">Çalışma Tamamlandı!</h2>
+              <p style="margin:0; color:var(--text-muted); font-size:0.86rem; font-weight:600;">+${session.xp} XP · Seri: ${userStats.streakDays} gün</p>
+            </div>
+            <div class="summary-stats">
+              <div class="summary-stat-card"><div class="summary-stat-val" style="color:var(--emerald);">${session.correct}</div><div class="summary-stat-lbl">Doğru</div></div>
+              <div class="summary-stat-card"><div class="summary-stat-val" style="color:var(--rose);">${session.wrong}</div><div class="summary-stat-lbl">Yanlış</div></div>
+              <div class="summary-stat-card"><div class="summary-stat-val" style="color:var(--indigo);">%${pct}</div><div class="summary-stat-lbl">Başarı</div></div>
+            </div>
+            ${missedHtml}
+            <button class="btn btn-emerald btn-block" id="btnSumAgain">Aynı Seti Tekrar Çöz</button>
+            <button class="btn btn-outline btn-block" id="btnSumHome">Ana Ekrana Dön</button>
+          </div>
+        `;
+
+        const missedCopy = session.missed.slice();
+        const lastMode = session.mode;
+
+        body.querySelectorAll('[data-mstid]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = items.find(x => x.id === btn.dataset.mstid);
+            if (!it) return;
+            const v = btn.dataset.mstval;
+            it.status = it.status === v ? 'unseen' : v;
+            saveAll();
+            renderSummary();
+          });
+        });
+
+        const retryBtn = document.getElementById('btnRetryMissed');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => {
+            const retryMode = (lastMode === 'mc' && missedCopy.length < 2) ? 'flashcard' : lastMode;
+            startSession(missedCopy, retryMode);
+          });
+        }
+        document.getElementById('btnSumAgain').addEventListener('click', () => startSession());
+        document.getElementById('btnSumHome').addEventListener('click', closeSession);
+      }
+
+      /* ======================================================================
+         EDIT MODAL & JSON BACKUP
+         ====================================================================== */
+      let editTopicsSel = [];
+      function openEditModal(id) {
+        const it = items.find(x => x.id === id);
+        if (!it) return;
+        document.getElementById('editItemId').value = it.id;
+        document.getElementById('editRu').value = it.ru;
+        document.getElementById('editTr').value = it.tr;
+        document.getElementById('editType').value = it.type;
+        editTopicsSel = it.topics.slice();
+        renderEditTopics();
+        document.getElementById('editModal').classList.add('show');
+      }
+
+      function renderEditTopics() {
+        const wrap = document.getElementById('editTopicsChips');
+        wrap.innerHTML = topicsList.map(t => `<button type="button" class="pill ${editTopicsSel.includes(t) ? 'active' : ''}" data-et="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join('');
+        wrap.querySelectorAll('.pill').forEach(b => {
+          b.addEventListener('click', () => {
+            const t = b.dataset.et;
+            if (editTopicsSel.includes(t)) {
+              if (editTopicsSel.length === 1) { showToast('En az bir başlık seçili olmalı.', 'error'); return; }
+              editTopicsSel = editTopicsSel.filter(x => x !== t);
+            } else editTopicsSel.push(t);
+            renderEditTopics();
+          });
+        });
+      }
+
+      function exportJson() {
+        const payload = { app: 'RuscaPratik', version: 3, exportedAt: new Date().toISOString(), topicsList, presets, items, userStats };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `rusca-pratik-yedek-${todayStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Yedek indirildi!', 'success');
+      }
+
+      function importJsonFile(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const data = JSON.parse(e.target.result);
+            const rawArr = Array.isArray(data) ? data : data.items;
+            if (!Array.isArray(rawArr)) throw new Error('Invalid');
+            let added = 0, merged = 0;
+            rawArr.map(normalizeRecord).filter(x => x.ru && x.tr).forEach(inc => {
+              const ex = items.find(x => normalizeRuKey(x.ru) === normalizeRuKey(inc.ru));
+              if (ex) {
+                inc.topics.forEach(t => { if (!ex.topics.includes(t)) ex.topics.push(t); });
+                merged++;
+              } else {
+                items.push(inc);
+                added++;
+              }
+            });
+            if (Array.isArray(data.topicsList)) data.topicsList.forEach(t => { if (t && !topicsList.includes(t)) topicsList.push(t); });
+            if (Array.isArray(data.presets)) presets = data.presets;
+            saveAll();
+            renderStudyBuilder(); renderLibrary(); renderAddTab();
+            showToast(`Yedek yüklendi: ${added} yeni, ${merged} birleştirildi.`, 'success');
+          } catch (err) {
+            showToast('Yedek dosyası okunamadı.', 'error');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      /* ======================================================================
+         EVENT LISTENERS
+         ====================================================================== */
+      function initEvents() {
+        // Bottom Nav
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tab = btn.dataset.tab;
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            if (tab === 'practice') renderStudyBuilder();
+            if (tab === 'library') renderLibrary();
+            if (tab === 'add') renderAddTab();
+          });
+        });
+
+        // Study Builder: Logic OR/AND
+        document.querySelectorAll('#topicLogicPills .seg-pill').forEach(b => {
+          b.addEventListener('click', () => { studyConfig.topicLogic = b.dataset.logic; renderStudyBuilder(); });
+        });
+
+        // Study Builder: Status toggles
+        document.querySelectorAll('#studyStatusChips .pill').forEach(b => {
+          b.addEventListener('click', () => {
+            const st = b.dataset.sstatus;
+            const next = !studyConfig.statuses[st];
+            const activeCnt = Object.values(studyConfig.statuses).filter(Boolean).length;
+            if (!next && activeCnt === 1) { showToast('En az bir durum seçili olmalı.', 'error'); return; }
+            studyConfig.statuses[st] = next;
+            renderStudyBuilder();
+          });
+        });
+        document.getElementById('btnResetStatusFilter').addEventListener('click', () => {
+          studyConfig.statuses = { forgot: true, remembered: true, unseen: true };
+          renderStudyBuilder();
+        });
+
+        // Study Builder: Type toggles
+        document.querySelectorAll('#studyTypeChips .pill').forEach(b => {
+          b.addEventListener('click', () => {
+            const t = b.dataset.stype;
+            const next = !studyConfig.types[t];
+            const activeCnt = Object.values(studyConfig.types).filter(Boolean).length;
+            if (!next && activeCnt === 1) { showToast('En az bir tür seçili olmalı.', 'error'); return; }
+            studyConfig.types[t] = next;
+            renderStudyBuilder();
+          });
+        });
+        document.getElementById('btnResetTypeFilter').addEventListener('click', () => {
+          studyConfig.types = { word: true, phrase: true, sentence: true };
+          renderStudyBuilder();
+        });
+
+        // Study Builder: Modes & Sub-options
+        document.querySelectorAll('#studyModeGrid .mode-tile').forEach(b => {
+          b.addEventListener('click', () => { studyConfig.mode = b.dataset.smode; renderStudyBuilder(); });
+        });
+        document.querySelectorAll('#mcDirPills .seg-pill').forEach(b => {
+          b.addEventListener('click', () => { studyConfig.mcDir = b.dataset.mcdir; renderStudyBuilder(); });
+        });
+        document.querySelectorAll('#blankStylePills .seg-pill').forEach(b => {
+          b.addEventListener('click', () => { studyConfig.blankStyle = b.dataset.bstyle; renderStudyBuilder(); });
+        });
+        document.querySelectorAll('#qCountPills .seg-pill').forEach(b => {
+          b.addEventListener('click', () => { studyConfig.qLimit = b.dataset.qcnt === 'ALL' ? 'ALL' : Number(b.dataset.qcnt); renderStudyBuilder(); });
+        });
+
+        // Fine tuning switches
+        document.getElementById('optPrioritizeForgot').addEventListener('change', (e) => { settings.prioritizeForgot = e.target.checked; saveSettings(); });
+        document.getElementById('optFlexOrder').addEventListener('change', (e) => { settings.flexOrder = e.target.checked; saveSettings(); });
+        document.getElementById('optAutoSpeak').addEventListener('change', (e) => { settings.autoSpeak = e.target.checked; saveSettings(); });
+
+        // Launch & Save Preset
+        document.getElementById('btnLaunchStudy').addEventListener('click', () => startSession());
+        document.getElementById('btnSavePreset').addEventListener('click', () => {
+          document.getElementById('presetNameInput').value = '';
+          document.getElementById('presetModal').classList.add('show');
+          document.getElementById('presetNameInput').focus();
+        });
+        document.getElementById('btnCancelPreset').addEventListener('click', () => document.getElementById('presetModal').classList.remove('show'));
+        document.getElementById('btnConfirmPreset').addEventListener('click', () => {
+          const name = document.getElementById('presetNameInput').value.trim();
+          if (!name) return;
+          presets.unshift({ id: uid(), name, config: JSON.parse(JSON.stringify(studyConfig)) });
+          saveAll();
+          document.getElementById('presetModal').classList.remove('show');
+          renderStudyBuilder();
+          showToast(`"${name}" kaydedildi!`, 'success');
+        });
+
+        // Session Controls
+        document.getElementById('btnExitSession').addEventListener('click', () => {
+          if (session && session.index < session.queue.length) {
+            openConfirm('Çalışmadan Çık', 'Mevcut oturum sonlandırılacak.', [
+              { label: 'Devam Et', cls: 'btn-outline' },
+              { label: 'Çık', cls: 'btn-rose', onClick: closeSession }
+            ]);
+          } else closeSession();
+        });
+        document.getElementById('btnCheckAnswer').addEventListener('click', checkAnswer);
+        document.getElementById('btnContinue').addEventListener('click', () => {
+          if (!session) return;
+          session.index += 1;
+          renderQuestion();
+        });
+        document.getElementById('btnFbSpeak').addEventListener('click', () => {
+          if (session && session.queue[session.index]) speakRussian(session.queue[session.index].item.ru, 1.0);
+        });
+        document.getElementById('btnFbSpeakSlow').addEventListener('click', () => {
+          if (session && session.queue[session.index]) speakRussian(session.queue[session.index].item.ru, 0.7);
+        });
+        document.getElementById('btnOverrideCorrect').addEventListener('click', () => {
+          if (!session || !session.lastResult || session.lastResult.isCorrect) return;
+          const it = session.lastResult.item;
+          session.wrong = Math.max(0, session.wrong - 1);
+          session.correct += 1;
+          session.xp += 10;
+          session.missed = session.missed.filter(m => m.id !== it.id);
+          it.stats.wrong = Math.max(0, it.stats.wrong - 1);
+          it.stats.correct += 1;
+          if (it.status === 'forgot') it.status = 'remembered';
+          session.lastResult.isCorrect = true;
+          saveAll();
+          playSound('correct');
+          showToast('Doğru olarak sayıldı! ✓', 'success');
+          session.index += 1;
+          renderQuestion();
+        });
+
+        // Library Controls
+        document.getElementById('libSearchInput').addEventListener('input', (e) => { libFilter.search = e.target.value; renderLibrary(); });
+        document.querySelectorAll('#libStatusPills .pill').forEach(b => {
+          b.addEventListener('click', () => { libFilter.status = b.dataset.lstatus; renderLibrary(); });
+        });
+        document.querySelectorAll('#blindModeBar .blind-btn').forEach(b => {
+          b.addEventListener('click', () => { libFilter.blind = b.dataset.blind; renderLibrary(); });
+        });
+        document.getElementById('btnLibBulkActions').addEventListener('click', () => {
+          const d = document.getElementById('libBulkDrawer');
+          d.style.display = d.style.display === 'none' ? 'block' : 'none';
+        });
+        document.getElementById('btnBulkMarkForgot').addEventListener('click', () => {
+          const list = getFilteredLibraryItems();
+          list.forEach(it => it.status = 'forgot');
+          saveAll(); renderLibrary(); renderStudyBuilder();
+          showToast(`${list.length} öğe 'Hatırlamıyorum' yapıldı.`);
+        });
+        document.getElementById('btnBulkMarkUnseenForgot').addEventListener('click', () => {
+          const list = getFilteredLibraryItems().filter(it => it.status === 'unseen');
+          list.forEach(it => it.status = 'forgot');
+          saveAll(); renderLibrary(); renderStudyBuilder();
+          showToast(`${list.length} işaretsiz öğe 'Hatırlamıyorum' yapıldı.`);
+        });
+        document.getElementById('btnBulkResetStatus').addEventListener('click', () => {
+          const list = getFilteredLibraryItems();
+          list.forEach(it => it.status = 'unseen');
+          saveAll(); renderLibrary(); renderStudyBuilder();
+          showToast(`${list.length} öğe sıfırlandı.`);
+        });
+
+        // Add Tab Controls
+        document.getElementById('btnToggleNewTopic').addEventListener('click', () => {
+          const r = document.getElementById('newTopicRow');
+          r.style.display = r.style.display === 'none' ? 'block' : 'none';
+          if (r.style.display === 'block') document.getElementById('newTopicInput').focus();
+        });
+        document.getElementById('btnCreateTopic').addEventListener('click', () => {
+          const name = document.getElementById('newTopicInput').value.trim();
+          if (!name) return;
+          if (!topicsList.includes(name)) topicsList.push(name);
+          if (!selectedAddTopics.includes(name)) selectedAddTopics.push(name);
+          saveAll();
+          document.getElementById('newTopicInput').value = '';
+          document.getElementById('newTopicRow').style.display = 'none';
+          renderAddTab(); renderStudyBuilder(); renderLibrary();
+          showToast(`"${name}" başlığı eklendi ve seçildi!`, 'success');
+        });
+        document.getElementById('bulkTextarea').addEventListener('input', updateImportPreview);
+        document.getElementById('btnBulkImport').addEventListener('click', handleBulkImport);
+        document.getElementById('btnPasteClipboard').addEventListener('click', async () => {
+          try {
+            const txt = await navigator.clipboard.readText();
+            if (txt) { document.getElementById('bulkTextarea').value = txt; updateImportPreview(); showToast('Panodan yapıştırıldı!'); }
+          } catch (e) { showToast('Kutuya uzun basıp yapıştırabilirsin.', 'error'); }
+        });
+
+        // Edit Modal
+        document.getElementById('btnCancelEdit').addEventListener('click', () => document.getElementById('editModal').classList.remove('show'));
+        document.getElementById('btnSaveEdit').addEventListener('click', () => {
+          const id = document.getElementById('editItemId').value;
+          const ru = document.getElementById('editRu').value.trim();
+          const tr = document.getElementById('editTr').value.trim();
+          const type = document.getElementById('editType').value;
+          if (!ru || !tr) { showToast('Rusça ve Türkçe boş olamaz.', 'error'); return; }
+          const it = items.find(x => x.id === id);
+          if (it) {
+            it.ru = ru; it.tr = tr; it.type = type; it.topics = editTopicsSel.slice();
+            saveAll(); renderLibrary(); renderStudyBuilder();
+            showToast('Güncellendi!', 'success');
+          }
+          document.getElementById('editModal').classList.remove('show');
+        });
+
+        // Settings
+        document.getElementById('setDarkMode').addEventListener('change', (e) => { settings.darkMode = e.target.checked; saveSettings(); applySettingsUI(); });
+        document.getElementById('setSound').addEventListener('change', (e) => { settings.soundEnabled = e.target.checked; saveSettings(); });
+        document.getElementById('setDistractors').addEventListener('change', (e) => { settings.distractorsEnabled = e.target.checked; saveSettings(); });
+        document.getElementById('setAutoForgot').addEventListener('change', (e) => { settings.autoForgotOnWrong = e.target.checked; saveSettings(); });
+
+        document.getElementById('btnExportJson').addEventListener('click', exportJson);
+        document.getElementById('btnImportJsonTrigger').addEventListener('click', () => document.getElementById('importJsonFile').click());
+        document.getElementById('importJsonFile').addEventListener('change', (e) => { if (e.target.files[0]) importJsonFile(e.target.files[0]); e.target.value = ''; });
+
+        document.getElementById('btnLoadStarter').addEventListener('click', () => {
+          let added = 0;
+          STARTER_ITEMS.forEach(s => {
+            if (!items.some(x => normalizeRuKey(x.ru) === normalizeRuKey(s.ru))) {
+              items.push(normalizeRecord({ id: uid(), ...s }));
+              added++;
+            }
+          });
+          saveAll(); renderStudyBuilder(); renderLibrary(); renderAddTab();
+          showToast(`${added} örnek öğe yüklendi!`, 'success');
+        });
+        document.getElementById('btnResetStats').addEventListener('click', () => {
+          openConfirm('İstatistikleri Sıfırla', 'XP, seri ve doğru/yanlış sayıları sıfırlanacak.', [
+            { label: 'Vazgeç', cls: 'btn-outline' },
+            {
+              label: 'Sıfırla', cls: 'btn-rose', onClick: () => {
+                userStats = { dailyXp: 0, streakDays: 0, lastPracticeDate: null };
+                items.forEach(i => { i.stats = { correct: 0, wrong: 0, streak: 0, lastReviewed: 0 }; });
+                saveAll(); saveStats(); renderHeader();
+                showToast('Sıfırlandı.');
+              }
+            }
+          ]);
+        });
+        document.getElementById('btnClearAll').addEventListener('click', () => {
+          openConfirm('Tüm Verileri Temizle', 'Tüm kelimeler, başlıklar ve kayıtlı setler silinecek.', [
+            { label: 'Vazgeç', cls: 'btn-outline' },
+            {
+              label: 'Hepsini Sil', cls: 'btn-rose', onClick: () => {
+                items = []; topicsList = ['Genel']; presets = [];
+                studyConfig.topics = []; libFilter.topic = 'ALL'; selectedAddTopics = ['Genel'];
+                saveAll(); renderStudyBuilder(); renderLibrary(); renderAddTab();
+                showToast('Tüm veriler temizlendi.');
+              }
+            }
+          ]);
+        });
+      }
+
+      // Boot
+      loadData();
+      applySettingsUI();
+      renderHeader();
+      renderStudyBuilder();
+      renderLibrary();
+      renderAddTab();
+      initEvents();
+    })();
+  </script>
+</body>
+</html>
